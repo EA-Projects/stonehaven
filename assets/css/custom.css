@@ -54,6 +54,9 @@ a.arrow-link_component:focus-visible .arrow-link_icon,
 .video_play-button:hover{transform:scale(1.06); box-shadow:0 0 0 14px rgba(255,255,255,.16)}
 .video_component.is-playing .video_media{visibility:visible}
 .video_component.is-playing .video_play-button{display:none}
+/* Title in the bottom-left corner of the cover */
+.video_title{position:absolute; left:24px; bottom:20px; z-index:2; color:var(--color-on-dark--primary); font-family:var(--font--heading); font-size:1rem; font-weight:600; letter-spacing:var(--tracking--heading)}
+.video_component.is-playing .video_title{display:none}
 @media (max-width:991px){ .video_component{aspect-ratio:16/9; height:auto} }
 @media (max-width:767px){
   .video_play-button{width:55px; height:55px; padding-left:3px; box-shadow:0 0 0 6px rgba(255,255,255,.12)}

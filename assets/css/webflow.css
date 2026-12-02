@@ -241,15 +241,17 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 
 /* Program dashboard card */
 .hero_dashboard{padding:28px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white); box-shadow:0 40px 80px -40px rgba(0,0,0,.6); color:var(--color-text--primary)}
-.hero_dashboard-title{margin-bottom:18px; color:var(--color-text--title); font-family:var(--font--heading); font-size:1rem; font-weight:600}
+.hero_dashboard-header{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px}
+.hero_dashboard-title{color:var(--color-text--title); font-family:var(--font--heading); font-size:1rem; font-weight:600}
 .hero_dashboard-row{display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--color-border--primary)}
 .hero_dashboard-icon{display:grid; place-items:center; width:42px; height:42px; border-radius:var(--radius--small)}
 .hero_dashboard-icon.is-blue{background-color:var(--color-blue--100); color:var(--color-blue--500)}
 .hero_dashboard-icon.is-purple{background-color:var(--color-purple--100); color:var(--color-purple--500)}
 .hero_dashboard-icon.is-green{background-color:var(--color-green--75); color:var(--color-green--500)}
 .hero_dashboard-text{color:var(--color-text--title); font-size:.93rem; line-height:1.5}
-.hero_dashboard-caption{overflow:hidden; color:var(--color-text--tertiary); font-size:.8rem; white-space:nowrap; text-overflow:ellipsis}
+.hero_dashboard-caption{margin-top:2px; color:var(--color-text--tertiary); font-size:.8rem; line-height:1.4}
 .hero_chart{padding-top:20px; border-top:1px solid var(--color-border--primary)}
+.hero_dashboard-note{margin-top:12px; color:var(--color-text--tertiary); font-size:.68rem; line-height:1; text-align:right; opacity:.6}
 .hero_chart-header{display:flex; justify-content:space-between; gap:12px; color:var(--color-text--tertiary); font-size:.8rem}
 @media (max-width:991px){
   .hero_component{grid-template-columns:1fr; padding-top:56px; padding-bottom:80px}
@@ -257,6 +259,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 @media (max-width:767px){
   .hero_heading-line{white-space:normal}
   .hero_dashboard{padding:20px}
+  .hero_dashboard-row{align-items:start}
+  .hero_chart-header{font-size:.7rem}
 }
 
 /* --------------------------------------------------------------------------
@@ -358,12 +362,12 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 
 /* Underwriting appetite + uses of paper */
 .programs_spec{margin-top:16px; padding:40px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
-.programs_appetite-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:24px 40px; margin-top:20px}
+.programs_appetite-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; margin-top:20px}
 .programs_appetite-label{margin-bottom:6px; color:var(--color-green--400)}
 .programs_appetite-value{margin:0; color:var(--color-text--title)}
 .programs_uses-title{margin:36px 0 0; padding-top:28px; border-top:1px solid var(--color-border--primary); color:var(--color-green--400)}
-.programs_uses-grid{display:grid; grid-template-columns:repeat(3,1fr); margin-top:20px}
-.programs_use{display:flex; flex-direction:column; align-items:flex-start; padding-right:28px}
+.programs_uses-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; margin-top:20px}
+.programs_use{display:flex; flex-direction:column; align-items:flex-start}
 .programs_use-icon{margin-bottom:20px; background-color:var(--color-green--75); color:var(--color-green--400)}
 .programs_use-title{margin:0 0 6px}
 .programs_use-text{margin:0; color:var(--color-text--secondary)}
@@ -371,9 +375,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
   .programs_benefits{grid-template-columns:1fr; gap:24px; padding:32px 24px}
   .programs_pillar-list{padding:0}
   .programs_spec{padding:28px}
-  .programs_appetite-grid{grid-template-columns:1fr 1fr}
-  .programs_uses-grid{grid-template-columns:1fr; gap:28px}
-  .programs_use{padding-right:0}
+  .programs_appetite-grid{grid-template-columns:repeat(3,1fr)}
 }
 /* Mobile: the ring becomes a numbered list */
 @media (max-width:767px){
@@ -385,6 +387,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
   .programs_spec{padding:24px 20px}
   .programs_orbit-logo{display:none}
   .programs_orbit-title-line{display:inline}
+  .programs_uses-grid{grid-template-columns:1fr; gap:28px}
   .programs_use{display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:16px}
   .programs_use-icon{grid-row:span 2; margin-bottom:0}
 }
@@ -430,6 +433,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    -------------------------------------------------------------------------- */
 .platform_portal{overflow:hidden; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
 .platform_portal-header{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:16px 24px; border-bottom:1px solid var(--color-border--primary)}
+.platform_portal-note{margin-left:auto; color:var(--color-text--tertiary); font-size:.68rem; line-height:1; opacity:.6}
 .platform_portal-title{font-family:var(--font--heading); font-size:1.05rem; font-weight:700}
 .platform_portal-body{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .platform_portal-column{display:flex; flex-direction:column; padding:24px; border-right:1px solid var(--color-border--primary)}
@@ -537,6 +541,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .insights_press-list,.insights_article-list{margin:0; padding:0; list-style:none}
 .insights_press-item{display:grid; gap:6px; padding:18px 0; border-top:1px solid var(--color-border--primary)}
 .insights_press-item.is-first{border-top:0}
+.insights_press-contact{display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:18px; border-top:1px solid var(--color-border--primary); color:var(--color-brand--blue); font-size:.95rem; font-weight:600; text-decoration:none; transition:color .2s}
+.insights_press-contact:hover{color:var(--color-brand--blue-dark)}
 .insights_press-date{color:var(--color-text--tertiary); font-size:.86rem}
 /* Press and insight titles share one style */
 .insights_press-link,.insights_article-link{color:var(--color-text--primary); font-family:var(--font--heading); font-size:1rem; font-weight:600; line-height:1.4; text-decoration:none; transition:color .2s}
@@ -562,9 +568,6 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .contact_content{display:flex; flex-direction:column; align-items:flex-start; padding:32px 32px 42px; background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
 .contact_heading{color:var(--color-on-dark--primary)}
 .contact_text{margin:20px 0 0; color:var(--color-on-dark--secondary)}
-/* Pinned to the bottom of the column */
-.contact_email{margin-top:auto; padding-top:24px; color: var(--color-on-dark--secondary); opacity: .5; text-decoration:underline 1px transparent; text-underline-offset:4px; transition:text-decoration-color .2s, opacity .2s}
-.contact_email:hover{text-decoration-color:currentColor; opacity: 1}
 .contact_form-wrapper{position:relative; padding:32px; background-color:var(--color-brand--tint)}
 .form_component{margin:0}
 .form_form{display:grid; grid-template-columns:1fr 1fr; gap:32px}
