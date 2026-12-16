@@ -43,6 +43,29 @@
   }
 
   /* ------------------------------------------------------------------
+     Team bios: [data-modal-open="<dialog id>"] opens that dialog as a
+     modal. The close button ([data-modal-close]), Esc and a click on the
+     backdrop close it; the browser returns focus to the "Read bio" button.
+     ------------------------------------------------------------------ */
+  document.addEventListener('click', function (e) {
+    var opener = e.target.closest('[data-modal-open]');
+    if (opener) {
+      var dialog = document.getElementById(opener.getAttribute('data-modal-open'));
+      if (dialog && dialog.showModal) dialog.showModal();
+      return;
+    }
+
+    var closer = e.target.closest('[data-modal-close]');
+    if (closer) {
+      closer.closest('dialog').close();
+      return;
+    }
+
+    // The dialog has no padding, so a click that lands on it is on the backdrop
+    if (e.target.tagName === 'DIALOG' && e.target.open) e.target.close();
+  });
+
+  /* ------------------------------------------------------------------
      Contact form validation
      Runs in the capture phase, before Webflow's own submit handler, and
      stops the submission when a field is invalid. The message is shown in

@@ -222,7 +222,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
-.section_hero{overflow:hidden; padding-top:88px; background-color:var(--color-dark--hero); background-image:url(../img/wave-pattern.png); background-position:right center; background-size:cover; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
+.section_hero{overflow:hidden; padding-top:88px; background-color:var(--color-dark--hero); background-image:url(../img/wave-pattern.avif); background-position:right center; background-size:cover; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
 .hero_component{display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:56px; padding-top:88px; padding-bottom:112px}
 
 /* Audience tabs (Webflow: Tabs element; .w--current = Current state) */
@@ -513,21 +513,60 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Team
    -------------------------------------------------------------------------- */
-.team_list{display:grid; grid-template-columns:repeat(20,minmax(0,1fr)); gap:16px; margin:8px 0 0; padding:0; list-style:none}
-/* Four large cards on the first row (5 of 20 columns each), five on the second (4 each) */
-.team_card{position:relative; display:flex; flex-direction:column; justify-content:flex-end; grid-column:span 4; overflow:hidden; min-height:220px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--navy) 0%,var(--color-dark--night) 100%); color:var(--color-on-dark--primary)}
-.team_card.is-large{grid-column:span 5; min-height:330px}
-.team_card-content{position:relative; padding:24px}
+.team_list{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; margin:8px 0 0; padding:0; list-style:none}
+/* Three large cards across the full width (4 of 12 columns each), then rows of four (3 each).
+   On Mobile the large cards take the full width and the rest go in pairs.
+   The photo fills the card; the overlay darkens the bottom so the text stays legible.
+   A card without a photo keeps the navy gradient. z-index:0 makes the card a stacking
+   context, so the photo and overlay (z-index:-1) sit behind the content. */
+.team_card{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; grid-column:span 3; overflow:hidden; min-height:380px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--navy) 0%,var(--color-dark--night) 100%); color:var(--color-on-dark--primary)}
+.team_card-image{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.team_card.is-large{grid-column:span 4; min-height:480px}
+/* Progressive blur behind the text: three stacked layers, each blurring more and starting lower */
+.team_card-blur{position:absolute; left:0; right:0; bottom:0; z-index:-1; height:38%; pointer-events:none}
+.team_card-blur-layer{position:absolute; inset:0; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px) /* custom property */; mask-image:linear-gradient(180deg,transparent 0%,#000 35%) /* custom property */; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%) /* custom property */}
+.team_card-blur-layer.is-2{backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px) /* custom property */; mask-image:linear-gradient(180deg,transparent 25%,#000 60%) /* custom property */; -webkit-mask-image:linear-gradient(180deg,transparent 25%,#000 60%) /* custom property */}
+.team_card-blur-layer.is-3{backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px) /* custom property */; mask-image:linear-gradient(180deg,transparent 50%,#000 85%) /* custom property */; -webkit-mask-image:linear-gradient(180deg,transparent 50%,#000 85%) /* custom property */}
+.team_card-overlay{position:absolute; inset:0; z-index:-1; background-image:linear-gradient(180deg,rgba(2,27,88,.08) 0%,rgba(2,27,88,.12) 45%,rgb(5,9,26) 90%)}
+.team_card-content{padding:24px}
 .team_card-title{color:var(--color-light--white)}
-.team_card-role{margin-top:8px; color:var(--color-brand--sky); font-family:var(--font--body); font-size:.85rem; font-weight:600; line-height:1.4}
+.team_card-role{margin-top:4px; color:var(--color-brand--sky); font-family:var(--font--body); font-size:.85rem; font-weight:600; line-height:1.4}
+.team_card-button{display:inline-flex; align-items:center; gap:6px; margin-top:16px; padding:0; border:0; background-color:transparent; color:var(--color-on-dark--primary); font-family:var(--font--body); font-size:.9rem; font-weight:600; line-height:normal; text-decoration:none; cursor:pointer}
+
+/* Bio modal (dialog element, opened by the card's "Read bio" button) */
+.team_modal{width:calc(100% - 48px); max-width:920px; max-height:none; margin:auto; padding:0; overflow:hidden; border:0; border-radius:var(--radius--medium); background-color:var(--color-light--white); color:var(--color-text--primary); box-shadow:0 24px 64px rgba(5,9,26,.35)}
+/* The content scrolls inside the dialog; the close button is positioned against the dialog, so it stays in place */
+.team_modal-content{display:grid; grid-template-columns:260px minmax(0,1fr); gap:40px; max-height:min(640px, calc(100vh - 48px)); overflow:auto; padding:40px}
+.team_modal-media{position:sticky; top:8px; display:flex; flex-direction:column; align-items:flex-start; align-self:start; gap:16px}
+.team_modal-image{display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:var(--radius--small); background-color:var(--color-light--soft)}
+.team_modal-linkedin{display:inline-flex; align-items:center; gap:8px; color:var(--color-brand--blue); font-size:.72rem; font-weight:600; letter-spacing:.06em; line-height:1.4; text-transform:uppercase; text-decoration:none; transition:color .2s}
+.team_modal-linkedin:hover{color:var(--color-brand--blue-dark)}
+.team_modal-body{padding-right:32px}
+.team_modal-name{color:var(--color-text--title)}
+.team_modal-role{margin-top:6px; color:var(--color-brand--blue-muted); font-size:.72rem; font-weight:600; letter-spacing:.08em; line-height:1.5; text-transform:uppercase}
+.team_modal-bio{margin-top:24px; color:var(--color-text--secondary); line-height:1.65}
+.team_modal-bio p{margin:0 0 12px}
+.team_modal-close{position:absolute; top:28px; right:28px; display:grid; place-items:center; width:36px; height:36px; padding:0; border:0; border-radius:var(--radius--small); background-color:var(--color-light--white); color:var(--color-text--secondary); cursor:pointer; transition:background-color .2s,color .2s}
+.team_modal-close:hover{background-color:var(--color-light--soft); color:var(--color-text--title)}
+
 @media (max-width:991px){
-  .team_list{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .team_card{grid-column:span 2}
-  .team_card.is-large{grid-column:span 3; min-height:280px}
+  .team_card{min-height:320px}
+  .team_card.is-large{min-height:360px}
+  .team_card-content{padding:20px 16px}
+  .team_modal-content{grid-template-columns:200px minmax(0,1fr); gap:32px; padding:32px}
 }
 @media (max-width:767px){
-  .team_list{grid-template-columns:1fr; gap:12px}
-  .team_card,.team_card.is-large{grid-column:auto; min-height:300px}
+  .team_list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
+  .team_card{grid-column:span 1; min-height:280px}
+  .team_card.is-large{grid-column:span 2; min-height:360px}
+  .team_card-content{padding:16px}
+  .team_card-button{margin-top:12px}
+  .team_modal{width:calc(100% - 24px)}
+  .team_modal-content{grid-template-columns:1fr; gap:24px; max-height:min(640px, calc(100vh - 24px)); padding:24px}
+  .team_modal-media{position:static; flex-direction:row; align-items:flex-end}
+  .team_modal-image{width:112px}
+  .team_modal-body{padding-right:0}
+  .team_modal-close{top:16px; right:16px}
 }
 
 /* --------------------------------------------------------------------------

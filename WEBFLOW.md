@@ -10,9 +10,9 @@ A guide to building this site in Webflow (by hand or with the Webflow MCP) from 
 | `assets/css/webflow.css` | Everything the Designer can do: variables, tag styles, classes, combos, states and breakpoints | Variables + Style panel |
 | `assets/css/custom.css` · **Part A** | What the Designer can't express | Client-First `global-styles` embed |
 | `assets/css/custom.css` · **Part B** | Local stand-ins for native Webflow features | **Not ported** |
-| `assets/js/custom.js` | Custom behaviour (form validation, video, `data-topic`) | Site settings › Custom code › Footer code |
+| `assets/js/custom.js` | Custom behaviour (form validation, video, team bio modals, `data-topic`) | Site settings › Custom code › Footer code |
 | `assets/js/webflow-preview.js` | Local stand-ins for Navbar, Tabs, scroll and form submission | **Not ported** |
-| `assets/img/*` | Images and logos | Assets panel |
+| `assets/img/*` | Images and logos. File names are lowercase and hyphenated (`team/dennis-sparks.avif`); keep them that way when uploading | Assets panel |
 | `assets/video/placeholder.mp4` | Placeholder video | Replace with the final video (external hosting or Assets) |
 
 ## Conventions (Client-First)
@@ -93,8 +93,8 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 | 16px | 2.25 | `arrow-link` arrow |
 | 14px | 2.5 | Platform signals |
 
-- **Icons in use:** arrow-right, clock, shield, cpu, search-check, award, users, quote, play (filled), user, trending-up, briefcase, house, layers, map-pin, file-check, coins, eye, shield-check, triangle-alert, check and chevron-down (select arrow, in `assets/img/select-chevron.svg`).
-- **Not from Lucide:** the Ledgebrook and Stonehaven marks are brand logos, not icons, and are not replaced.
+- **Icons in use:** arrow-right, clock, shield, cpu, search-check, award, users, quote, play (filled), user, trending-up, briefcase, house, layers, map-pin, file-check, coins, eye, shield-check, triangle-alert, check, x (modal close), arrow-up-right (external link) and chevron-down (select arrow, in `assets/img/select-chevron.svg`).
+- **Not from Lucide:** the Ledgebrook and Stonehaven marks and the LinkedIn logo (team bio modal) are brand logos, not icons, and are not replaced.
 
 ## Native elements
 
@@ -105,8 +105,10 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 | Form | **Form Block** | Sits in `contact_form-wrapper`, a light card on the right of `contact_component` (a 900px dark container with 32px padding and gap, and `contact_content` on the left; they stack from Tablet down). The submit button is `button is-blue`, the variant for light surfaces. `form_component` (Form Block) › `form_form` (Form), `form_message-success` (Success Message), `form_message-error` (Error Message). Fields: `form_input`, `form_input is-select` and `form_input is-text-area`. Two columns (First name | Last name, Work email | Inquiry type) and the message full width (`form_field-wrapper is-full`); one column on Mobile. |
 | About cards with a link | **Link Block** | `about_family-card`. The Stonehaven card is a Div, not a link. |
 | Lists | **List / List Item** | `proof_list`, `about_family-list`, `insights_*-list`, `footer_link-list`, `programs_orbit-steps` |
+| Team grid | **List / List Item** | `team_list` is a 12-column grid (2 on Mobile). `team_card` spans 3 columns and `team_card is-large` (the first three) spans 4, so the first row fills the width and the rest go 4 by 4. On Mobile the large cards take the full width and the rest go in pairs. Each card with a photo has `team_card-blur` (three `team_card-blur-layer` Divs, `is-2` and `is-3` blur more) between the photo and `team_card-overlay`: a progressive blur behind the text. |
 | Icons, Platform and hero charts, Ledgebrook logos | **Code Embed** | The class goes on the embed (for example `proof_icon` or `platform_chart-plot`) and the `<svg>` goes inside. |
 | Video | **Code Embed** | The whole `video_component` block. Styles are in `custom.css` and behaviour in `custom.js`. |
+| Team bio modal | **Custom Element** (tag `dialog`) | One per member, inside its `team_card` (List Item): `team_modal` › `team_modal-content` › `team_modal-media` (`team_modal-image`, `team_modal-linkedin`), `team_modal-body` (`team_modal-name heading-style-h5`, `team_modal-role`, `team_modal-bio` as Rich Text) and `team_modal-close`. Don't set `display` on `team_modal`: the browser hides a closed dialog. The card's `team_card-button` opens it. A member without a bio (David Shleifer) has no modal, and the card's button is a link to LinkedIn. |
 | Platform ring | **Code Embed** | `programs_orbit-embed` with the `<svg class="orbit-svg">`. The animation is in `custom.css`. |
 
 ## Recommended components
@@ -135,13 +137,17 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
   - Who we work with ring (conic gradient with a mask).
   - Success message fade-in.
   - Video, Platform ring and the footer "Stonehaven" wordmark.
+  - Team cards: the `team_card-button` covers the whole card (`::after`), photo zoom and arrow-link hover on card hover.
+  - Team bio modal: backdrop, fade-in, no page scroll while open, and no margin under the last bio paragraph.
 - **`custom.js`:**
   - Preselects the inquiry type from the `data-topic` attribute.
   - Video.
+  - Team bio modals: opens the dialog named in `data-modal-open`; the close button, Esc and a backdrop click close it.
   - Form validation. Runs before Webflow's submission and stops it if there are errors.
 - **Head code** (Site settings › Custom code › Head code): `<meta name="robots" content="noindex, nofollow">` while the site is in review. Also turn on Site settings › SEO › "Disable Webflow subdomain indexing" for the webflow.io staging domain.
 - **Custom attributes to add:**
   - `data-topic` on the buttons that preselect the inquiry type.
+  - `data-modal-open="bio-<slug>"` and `aria-haspopup="dialog"` on each `team_card-button`, the matching `id` and `aria-labelledby` on its `team_modal`, and `data-modal-close` plus `autofocus` on `team_modal-close`.
   - Anchor ids: `#programs`, `#reinsurers`, `#platform`, `#about`, `#team`, `#insights`, `#contact`, `#contact-sec`, `#portal`, `#careers`, `#press`, `#industry-insights`, `#stonehaven-way` and `#claims-philosophy`.
   - The `aria-*` and `role` attributes in the HTML.
 
@@ -153,6 +159,7 @@ In `webflow.css` they're marked with `/* custom property */`. Add them with "+ A
 - `clip` (accessible step list)
 - `appearance: none` (select)
 - `resize: vertical` (textarea)
+- `mask-image` and the `-webkit-` prefixes for `backdrop-filter` and `mask-image` (team card blur)
 
 ## MCP connection checks
 
@@ -182,6 +189,7 @@ Test run on Nov 15, 2026 on the "Website Test" site, building the Reinsurers sec
   - `label` is bold by default.
   - `.w-form` has a margin.
   - `.w-form-done` and `.w-form-fail` have their own background and padding.
+- [ ] **Team bio modal:** confirm the Custom Element accepts the `dialog` tag. If it doesn't, use a Div with `role="dialog"` and `aria-modal="true"`, and have `custom.js` toggle it and handle focus.
 - [ ] **Success message:** in Webflow the form hides and the message appears. `form_success-content` has a 428px min height so the box doesn't change size on desktop.
 
 ## Before launch
@@ -190,4 +198,4 @@ Test run on Nov 15, 2026 on the "Website Test" site, building the Reinsurers sec
 - Remove the `noindex, nofollow` robots meta tag from the head code.
 - Use an absolute URL for `og:image`.
 - Replace the video and the bracketed placeholders (`[State]`, `[Name]`, `[MGA name]`, etc.).
-- Later: move Press, Insights and Team to the CMS without changing the current classes.
+- Later: move Press, Insights and Team to the CMS without changing the current classes. Team fields: name, slug, role, photo, bio (Rich Text), LinkedIn URL and a "large" switch for the `is-large` combo; show the modal and the "Read bio" button only when the bio is set.

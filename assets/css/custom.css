@@ -34,6 +34,24 @@ a.arrow-link_component:focus-visible .arrow-link_icon,
 .audiences_card:hover .arrow-link_icon,
 .audiences_card:focus-visible .arrow-link_icon{transform:translateX(3px)}
 
+/* Team card: the "Read bio" button covers the whole card, so a click anywhere opens the bio.
+   Hovering the card zooms the photo and triggers the arrow-link hover. */
+.team_card-button::after{content:""; position:absolute; inset:0; z-index:1}
+.team_card:hover .team_card-image{transform:scale(1.06)}
+.team_card:hover .arrow-link_text,
+.team_card:focus-within .arrow-link_text{text-decoration-color:currentColor}
+.team_card:hover .arrow-link_icon,
+.team_card:focus-within .arrow-link_icon{transform:translateX(3px)}
+@media (prefers-reduced-motion: reduce){ .team_card-image{transition:none} .team_card:hover .team_card-image{transform:none} }
+
+/* Team bio modal (dialog): backdrop, fade-in, no page scroll while open */
+.team_modal::backdrop{background-color:rgba(5,9,26,.6); backdrop-filter:blur(2px)}
+.team_modal[open]{animation:modal-in .25s ease-out}
+@keyframes modal-in{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+html:has(.team_modal[open]){overflow:hidden}
+.team_modal-bio p:last-child{margin-bottom:0}
+@media (prefers-reduced-motion: reduce){ .team_modal[open]{animation:none} }
+
 /* Audiences hub: Stonehaven's own share, shown as a ring segment (conic gradient + mask) */
 .audiences_hub-ring{background:conic-gradient(from -40deg,var(--color-brand--blue) 0 24%,var(--color-border--ring) 24% 100%); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px)); mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
 
