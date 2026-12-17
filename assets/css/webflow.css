@@ -134,7 +134,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* Blue fill for light surfaces */
 .button.is-blue{background-color:var(--color-brand--blue); color:var(--color-light--white)}
 .button.is-blue:hover{background-color:var(--color-brand--blue-dark)}
-/* Light fill with a green hover, for the dark green section */
+/* White fill and dark green text with a green hover, for the green (Reinsurers) theme */
+.button.is-green{background-color:var(--color-light--white); color:var(--color-green--700)}
 .button.is-green:hover{background-color:var(--color-green--100); color:var(--color-green--700)}
 .button.is-purple:hover{background-color:var(--color-purple--100); color:var(--color-purple--700)}
 
@@ -167,10 +168,13 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .section-header_eyebrow.is-green{color:var(--color-green--100)}
 .section-header_heading{max-width:24ch; text-wrap:balance /* custom property */}
 .section-header_heading.is-alternate{color:var(--color-on-dark--primary)}
+/* Green theme (Reinsurers): neutral white, no blue tint */
+.section-header_heading.is-green{color:var(--color-light--white)}
 .section-header_heading.is-wide{max-width:none}
 .section-header_text{max-width:75ch; margin:0; color:var(--color-text--secondary); text-wrap:balance /* custom property */}
 .section-header_text.is-alternate{color:var(--color-on-dark--secondary)}
 .section-header_text.is-gray{color:var(--color-gray--300)}
+.section-header_text.is-green{color:var(--color-green--100)}
 .section-header_text.is-wide{max-width:none}
 @media (max-width:991px){
   .section-header_component{margin-bottom:44px}
@@ -186,6 +190,15 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .cta-banner_component.is-light{background-color:var(--color-blue--100); color:var(--color-text--primary)}
 .cta-banner_heading.is-light{color:var(--color-text--title)}
 .cta-banner_text.is-light{color:var(--color-text--secondary)}
+/* Same width as the last row of the team grid (three of four cards: 75% minus the 4px a gap leaves over).
+   No wrapping, so the button stays on the right and the text takes the space left */
+.cta-banner_component.is-team-row{flex-wrap:nowrap; max-width:calc(75% - 4px); margin-left:auto; margin-right:auto}
+@media (max-width:991px){
+  .cta-banner_component.is-team-row{max-width:none}
+}
+@media (max-width:767px){
+  .cta-banner_component.is-team-row{flex-wrap:wrap}
+}
 @media (max-width:767px){
   .cta-banner_component{padding:24px}
 }
@@ -267,13 +280,15 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    Proof strip
    -------------------------------------------------------------------------- */
 .section_proof{background-color:var(--color-dark--night); color:var(--color-on-dark--secondary)}
-.proof_list{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin:0; padding:26px 0; list-style:none}
+/* Columns sized to their text: the first item, the longest, gets the most room so every
+   title and description fits in about two lines */
+.proof_list{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.35fr); gap:24px; margin:0; padding:26px 0; list-style:none}
 .proof_item{display:flex; align-items:flex-start; gap:14px}
 .proof_icon{display:grid; flex:none; place-items:center; width:40px; height:40px; border-radius:var(--radius--small); background-color:rgba(127,183,255,.1); color:var(--color-brand--sky)}
 .proof_title{color:var(--color-on-dark--primary); font-size:.95rem; font-weight:600; line-height:1.4}
 .proof_description{margin-top:4px; text-wrap:balance /* custom property */}
 @media (max-width:991px){
-  .proof_list{grid-template-columns:1fr 1fr}
+  .proof_list{grid-template-columns:1fr 1fr; gap:24px}
 }
 @media (max-width:479px){
   .proof_list{grid-template-columns:1fr}
@@ -315,22 +330,28 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 }
 
 /* --------------------------------------------------------------------------
-   The Stonehaven way (quote + video; the video player is an embed, see custom.css)
+   The Stonehaven way (portrait + quote)
    -------------------------------------------------------------------------- */
-.section_way{position:relative; overflow:hidden; background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
-.way_component{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:stretch; gap:64px}
-.way_heading{color:var(--color-light--white)}
-.way_text{margin-top:18px; color:var(--color-on-dark--secondary)}
-.way_quote{margin:32px 0 0; padding:24px 26px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-color:var(--color-purple--700)}
-.way_quote-icon{display:flex; margin-bottom:12px; color:var(--color-brand--sky)}
-.way_quote-text{margin:0; color:var(--color-on-dark--primary); font-family:var(--font--heading); font-weight:500; letter-spacing:var(--tracking--heading)}
-.way_quote-author{display:block; margin-top:16px; padding-top:14px; border-top:1px solid var(--color-dark--line); color:var(--color-on-dark--quote); font-family:var(--font--body); font-size:.88rem; font-style:normal; font-weight:500; line-height:normal}
+.section_way{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-dark--night) 0%,var(--color-dark--navy) 100%); color:var(--color-on-dark--primary)}
+/* Centered section header, then the quote in a card: square portrait on the
+   left, quote and author on the right */
+.way_component{display:grid; grid-template-columns:250px minmax(0,1fr); align-items:center; gap:40px; max-width:900px; margin:0 auto; padding:32px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
+.way_media{display:flex; overflow:hidden; justify-content:center; align-items:flex-start; aspect-ratio:1/1; border-radius:var(--radius--small); background-color:var(--color-brand--tile)}
+/* Slightly wider than the frame and top-aligned, so the overflow crops the sides and the bottom */
+.way_image{display:block; flex:none; width:105%; height:auto}
+.way_content{display:flex; flex-direction:column; align-items:flex-start}
+.way_quote-icon{display:flex; margin-bottom:20px; color:var(--color-brand--blue)}
+.way_quote{margin:0}
+.way_quote-text{margin:0; color:var(--color-text--title); font-weight:500; text-wrap:pretty /* custom property */}
+.way_quote-footer{display:flex; flex-direction:column; gap:2px; align-self:stretch; margin-top:28px; padding-top:20px; border-top:1px solid var(--color-border--primary)}
+.way_quote-author{color:var(--color-text--title); font-family:var(--font--body); font-size:1rem; font-style:normal; font-weight:600; line-height:1.4}
+.way_quote-role{color:var(--color-text--tertiary); font-size:.88rem; line-height:1.4}
 @media (max-width:991px){
-  .way_component{grid-template-columns:1fr; gap:32px}
+  .way_component{grid-template-columns:200px minmax(0,1fr); gap:32px; padding:32px}
 }
 @media (max-width:767px){
-  .way_header,.way_heading{text-align:center}
-  .way_text{margin-left:auto; margin-right:auto; text-align:center}
+  .way_component{grid-template-columns:1fr; gap:24px; padding:24px}
+  .way_media{aspect-ratio:4/3}
 }
 
 /* --------------------------------------------------------------------------
@@ -351,7 +372,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* Ring: the SVG embed is styled in custom.css */
 .programs_orbit{position:relative; justify-self:center; width:100%; max-width:440px}
 .programs_orbit-center{position:absolute; top:28%; bottom:28%; left:14%; right:14%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; text-align:center}
-.programs_orbit-logo{display:flex; margin-bottom:6px}
+.programs_orbit-logo{display:flex; margin-bottom:6px; height:65px}
 /* "Ledgebrook" sits on its own line inside the ring; inline on mobile */
 .programs_orbit-title-line{display:block}
 .programs_orbit-title{color:var(--color-text--title); font-family:var(--font--heading); font-size:1.125rem; font-weight:700; line-height:1.25; letter-spacing:var(--tracking--heading); white-space:nowrap}
@@ -395,11 +416,11 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Reinsurers
    -------------------------------------------------------------------------- */
-.section_reinsurers{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-green--600) 0%,var(--color-green--700) 100%); color:var(--color-on-dark--primary)}
+.section_reinsurers{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-green--600) 0%,var(--color-green--700) 100%); color:var(--color-light--white)}
 .reinsurers_cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
 .reinsurers_card{padding:40px; border:1px solid rgba(193,255,213,.14); border-radius:var(--radius--medium); background-color:rgba(193,255,213,.03)}
 .reinsurers_card-icon{width:56px; height:56px; margin-bottom:24px}
-.reinsurers_card-title{color:var(--color-on-dark--primary)}
+.reinsurers_card-title{color:var(--color-light--white)}
 .reinsurers_card-divider{height:1px; margin:24px 0; background-color:rgba(193,255,213,.14)}
 .reinsurers_card-text{margin:0; color:var(--color-gray--300)}
 /* Divider between the cards and the facts; the facts sit on the section with no container */
@@ -408,7 +429,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .reinsurers_fact{display:grid; grid-template-columns:20px minmax(0,1fr); align-items:start; column-gap:14px}
 .reinsurers_fact-icon{display:flex; padding-top:1px; color:var(--color-green--100)}
 .reinsurers_fact-label{margin-bottom:6px; color:var(--color-green--100); font-family:var(--font--heading); font-size:.85rem; font-weight:700; line-height:normal}
-.reinsurers_fact-value{color:var(--color-on-dark--primary); font-family:var(--font--heading); font-size:1.05rem; font-weight:600; line-height:1.6rem}
+.reinsurers_fact-value{color:var(--color-light--white); font-family:var(--font--heading); font-size:1.05rem; font-weight:600; line-height:1.6rem}
 .reinsurers_fact-note{margin-top:4px; color:var(--color-gray--400)}
 @media (max-width:991px){
   .reinsurers_cards{grid-template-columns:1fr}
@@ -422,15 +443,21 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Claims
    -------------------------------------------------------------------------- */
-.section_claims{background-color:var(--color-green--100)}
-.claims_heading{color:var(--color-green--700)}
-.claims_text{color:var(--color-green--500)}
+/* Contained card instead of a full-width band: icon on top, statement below */
+/* Dark green card (Reinsurers theme) holding a standard section intro: a soft green glow at the top
+   over a green-600 to green-700 gradient, subtle border */
+.claims_component{max-width:900px; margin:0 auto; padding:48px 56px; border:1px solid rgba(193,255,213,.1); border-radius:var(--radius--medium); background-color:var(--color-green--700); background-image:radial-gradient(70% 100% at 50% 0%,rgba(0,213,123,.16) 0%,rgba(0,213,123,0) 100%),linear-gradient(180deg,var(--color-green--600) 0%,var(--color-green--700) 100%)}
+@media (max-width:767px){
+  .claims_component{padding:32px 24px}
+}
 .claims_link{color:var(--color-green--400); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; transition:color .2s}
 .claims_link:hover{color:var(--color-green--600)}
 
 /* --------------------------------------------------------------------------
    Platform (partner portal preview)
    -------------------------------------------------------------------------- */
+/* Soft blue wash at the top that fades to white, so it reads apart from Claims */
+.section_platform{background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-light--white) 20%)}
 .platform_portal{overflow:hidden; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
 .platform_portal-header{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:16px 24px; border-bottom:1px solid var(--color-border--primary)}
 .platform_portal-note{margin-left:auto; color:var(--color-text--tertiary); font-size:.68rem; line-height:1; opacity:.6}
@@ -513,15 +540,14 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Team
    -------------------------------------------------------------------------- */
-.team_list{display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:16px; margin:8px 0 0; padding:0; list-style:none}
-/* Three large cards across the full width (4 of 12 columns each), then rows of four (3 each).
-   On Mobile the large cards take the full width and the rest go in pairs.
+.team_list{display:flex; flex-wrap:wrap; justify-content:center; gap:16px; margin:8px 0 0; padding:0; list-style:none}
+/* Rows of four cards, all the same width; an incomplete last row is centered
+   (4, 4 and 3 on desktop, rows of three on Tablet, pairs on Mobile).
    The photo fills the card; the overlay darkens the bottom so the text stays legible.
    A card without a photo keeps the navy gradient. z-index:0 makes the card a stacking
    context, so the photo and overlay (z-index:-1) sit behind the content. */
-.team_card{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; grid-column:span 3; overflow:hidden; min-height:380px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--navy) 0%,var(--color-dark--night) 100%); color:var(--color-on-dark--primary)}
+.team_card{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; width:calc((100% - 48px) / 4); overflow:hidden; min-height:380px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--navy) 0%,var(--color-dark--night) 100%); color:var(--color-on-dark--primary)}
 .team_card-image{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform .6s cubic-bezier(.22,.61,.36,1)}
-.team_card.is-large{grid-column:span 4; min-height:480px}
 /* Progressive blur behind the text: three stacked layers, each blurring more and starting lower */
 .team_card-blur{position:absolute; left:0; right:0; bottom:0; z-index:-1; height:38%; pointer-events:none}
 .team_card-blur-layer{position:absolute; inset:0; backdrop-filter:blur(2px); -webkit-backdrop-filter:blur(2px) /* custom property */; mask-image:linear-gradient(180deg,transparent 0%,#000 35%) /* custom property */; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 35%) /* custom property */}
@@ -550,15 +576,13 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .team_modal-close:hover{background-color:var(--color-light--soft); color:var(--color-text--title)}
 
 @media (max-width:991px){
-  .team_card{min-height:320px}
-  .team_card.is-large{min-height:360px}
+  .team_card{width:calc((100% - 32px) / 3); min-height:320px}
   .team_card-content{padding:20px 16px}
   .team_modal-content{grid-template-columns:200px minmax(0,1fr); gap:32px; padding:32px}
 }
 @media (max-width:767px){
-  .team_list{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
-  .team_card{grid-column:span 1; min-height:280px}
-  .team_card.is-large{grid-column:span 2; min-height:360px}
+  .team_list{gap:12px}
+  .team_card{width:calc((100% - 12px) / 2); min-height:280px}
   .team_card-content{padding:16px}
   .team_card-button{margin-top:12px}
   .team_modal{width:calc(100% - 24px)}
@@ -573,19 +597,25 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    Insights (press + industry insights)
    -------------------------------------------------------------------------- */
 .section_insights{position:relative; overflow:hidden; background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
-.insights_component{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); align-items:stretch; gap:16px}
+.insights_component{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; gap:16px}
 .insights_card{display:flex; flex-direction:column; padding:28px 32px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white); color:var(--color-text--primary)}
 .insights_card.is-tint{border-color:var(--color-brand--tint-line); background-color:var(--color-brand--tint)}
-.insights_card-header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 16px; margin-bottom:12px}
+.insights_card-header{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px 16px; margin-bottom:16px}
 .insights_press-list,.insights_article-list{margin:0; padding:0; list-style:none}
-.insights_press-item{display:grid; gap:6px; padding:18px 0; border-top:1px solid var(--color-border--primary)}
+.insights_press-item{padding:16px 0; border-top:1px solid var(--color-border--primary)}
+/* Press item: the whole row is the link, cover on the left (zooms on hover, see custom.css) */
+.insights_press-card{display:grid; grid-template-columns:200px minmax(0,1fr); align-items:center; gap:20px; color:inherit; text-decoration:none}
+.insights_press-media{overflow:hidden; aspect-ratio:736/470; border-radius:var(--radius--small); background-color:var(--color-dark--navy)}
+.insights_press-image{display:block; width:100%; height:100%; object-fit:cover; transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.insights_press-content{display:flex; flex-direction:column; gap:6px}
+.insights_press-title{text-wrap:pretty /* custom property */}
 .insights_press-item.is-first{border-top:0}
 .insights_press-contact{display:flex; align-items:center; gap:8px; margin-top:auto; padding-top:18px; border-top:1px solid var(--color-border--primary); color:var(--color-brand--blue); font-size:.95rem; font-weight:600; text-decoration:none; transition:color .2s}
 .insights_press-contact:hover{color:var(--color-brand--blue-dark)}
 .insights_press-date{color:var(--color-text--tertiary); font-size:.86rem}
 /* Press and insight titles share one style */
-.insights_press-link,.insights_article-link{color:var(--color-text--primary); font-family:var(--font--heading); font-size:1rem; font-weight:600; line-height:1.4; text-decoration:none; transition:color .2s}
-.insights_press-link:hover,.insights_article-link:hover{color:var(--color-brand--blue)}
+.insights_press-title,.insights_article-link{color:var(--color-text--primary); font-family:var(--font--heading); font-size:1rem; font-weight:600; line-height:1.4; text-decoration:none; transition:color .2s}
+.insights_article-link:hover{color:var(--color-brand--blue)}
 .insights_article-item{display:grid; grid-template-columns:96px minmax(0,1fr); align-items:center; gap:20px; padding:16px 0; border-top:1px solid var(--color-brand--tint-line)}
 .insights_article-item.is-first{border-top:0}
 @media (max-width:991px){
@@ -597,6 +627,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 }
 @media (max-width:479px){
   .insights_article-item{grid-template-columns:1fr; gap:8px}
+  .insights_press-card{grid-template-columns:112px minmax(0,1fr); gap:16px}
 }
 
 /* --------------------------------------------------------------------------

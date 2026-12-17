@@ -7,6 +7,62 @@
   'use strict';
 
   /* ------------------------------------------------------------------
+     Scroll animations (styles and attribute reference in custom.css)
+     Runs only when the head code added .anim-ready. Each [data-animate]
+     element gets .is-inview the first time it enters the viewport.
+     Elements that enter together are staggered in document order.
+     ------------------------------------------------------------------ */
+  var root = document.documentElement;
+
+  if (root.classList.contains('anim-ready')) {
+    var STAGGER = 90;   // ms between elements that enter together
+    var MAX_STEPS = 6;  // so a long batch never waits too long
+
+    // [data-animate-children]: give each direct child the parent's type
+    document.querySelectorAll('[data-animate-children]').forEach(function (parent) {
+      var type = parent.getAttribute('data-animate-children') || 'fade-up';
+      Array.prototype.forEach.call(parent.children, function (child) {
+        if (!child.hasAttribute('data-animate')) child.setAttribute('data-animate', type);
+      });
+    });
+
+    var pending = Array.prototype.slice.call(document.querySelectorAll('[data-animate]'));
+
+    function show(el, delay) {
+      if (delay) el.style.setProperty('--anim-delay', delay + 'ms');
+      el.classList.add('is-inview');
+      observer.unobserve(el);
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      var batch = [];
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) batch.push(entry.target);
+      });
+
+      // A jump (anchor link, reload mid-page) can skip elements without them ever
+      // intersecting: show whatever is already above the viewport right away
+      pending = pending.filter(function (el) {
+        if (batch.indexOf(el) !== -1) return false;
+        if (el.getBoundingClientRect().bottom < 0) { show(el, 0); return false; }
+        return true;
+      });
+
+      batch.sort(function (a, b) {
+        return a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1;
+      });
+      batch.forEach(function (el, i) {
+        show(el, Math.min(i, MAX_STEPS) * STAGGER + (parseInt(el.getAttribute('data-animate-delay'), 10) || 0));
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    pending.forEach(function (el) {
+      observer.observe(el);
+    });
+    root.classList.add('anim-init');
+  }
+
+  /* ------------------------------------------------------------------
      Links with data-topic pre-select the inquiry type in the form
      (Webflow: add the data-topic custom attribute to the link)
      ------------------------------------------------------------------ */
@@ -16,31 +72,6 @@
     var link = e.target.closest('[data-topic]');
     if (link && topic) topic.value = link.getAttribute('data-topic');
   });
-
-  /* ------------------------------------------------------------------
-     "The Stonehaven way" video: play hides the cover and shows controls;
-     the cover comes back when the video ends
-     ------------------------------------------------------------------ */
-  var video = document.getElementById('way-video');
-
-  if (video) {
-    var media = video.querySelector('.video_media');
-    var play = video.querySelector('.video_play-button');
-
-    play.addEventListener('click', function () {
-      video.classList.add('is-playing');
-      media.controls = true;
-      media.play();
-      media.focus();
-    });
-
-    media.addEventListener('ended', function () {
-      video.classList.remove('is-playing');
-      media.controls = false;
-      media.currentTime = 0;
-      play.focus();
-    });
-  }
 
   /* ------------------------------------------------------------------
      Team bios: [data-modal-open="<dialog id>"] opens that dialog as a

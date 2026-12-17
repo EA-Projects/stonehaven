@@ -22,6 +22,47 @@ body{-webkit-font-smoothing:antialiased}
 :focus-visible{outline:2px solid var(--color-brand--blue-muted); outline-offset:3px; border-radius:4px}
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
 
+/* Scroll animations --------------------------------------------------------- */
+/* Reusable entrance animations, driven by custom attributes (Webflow: Element
+   settings › Custom attributes):
+     data-animate="fade-up"          the element animates the first time it scrolls into view
+     data-animate-children="fade-up" each direct child animates (cards, lists, headers)
+     data-animate-delay="200"        optional extra delay in ms
+   Types: fade-up (default), fade, fade-left (enters from the left), fade-right
+   (enters from the right) and scale.
+   The head code adds .anim-ready to <html>, so nothing is hidden when JavaScript is
+   off, in the Designer, or when the visitor prefers reduced motion. custom.js adds
+   .is-inview and staggers elements that enter together.
+   Keyframes only define the "from" state, so each element ends on its own styles
+   and its hover transitions keep working. */
+:root{--anim-duration:.8s; --anim-distance:24px; --anim-ease:cubic-bezier(.22,.61,.36,1)}
+.anim-ready [data-animate]:not(.is-inview),
+.anim-ready [data-animate-children] > :not(.is-inview){opacity:0}
+.anim-ready [data-animate].is-inview{animation:anim-fade-up var(--anim-duration) var(--anim-ease) var(--anim-delay,0s) backwards}
+.anim-ready [data-animate="fade"].is-inview{animation-name:anim-fade}
+.anim-ready [data-animate="fade-left"].is-inview{animation-name:anim-fade-left}
+.anim-ready [data-animate="fade-right"].is-inview{animation-name:anim-fade-right}
+.anim-ready [data-animate="scale"].is-inview{animation-name:anim-scale}
+@keyframes anim-fade-up{from{opacity:0; transform:translate3d(0,var(--anim-distance),0)}}
+@keyframes anim-fade{from{opacity:0}}
+@keyframes anim-fade-left{from{opacity:0; transform:translate3d(calc(var(--anim-distance) * -1),0,0)}}
+@keyframes anim-fade-right{from{opacity:0; transform:translate3d(var(--anim-distance),0,0)}}
+@keyframes anim-scale{from{opacity:0; transform:scale(.96)}}
+/* Chart lines that draw in, once their [data-animate] ancestor is revealed:
+     data-draw         reveals the element from left to right (clip-path, so it works with
+                       vector-effect="non-scaling-stroke" and on fills)
+     data-draw="fade"  fades a fill or a secondary line in after it
+   Delays follow the ancestor's own stagger (--anim-delay is inherited). */
+.anim-ready .is-inview [data-draw]{animation:anim-draw 1.4s var(--anim-ease) calc(var(--anim-delay,0s) + .4s) backwards}
+.anim-ready .is-inview [data-draw="fade"]{animation:anim-fade .8s ease calc(var(--anim-delay,0s) + 1s) backwards}
+@keyframes anim-draw{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% 0 -10% 0)}}
+@media (prefers-reduced-motion: reduce){
+  .anim-ready [data-animate]:not(.is-inview),
+  .anim-ready [data-animate-children] > :not(.is-inview){opacity:1}
+  .anim-ready [data-animate].is-inview,
+  .anim-ready .is-inview [data-draw]{animation:none}
+}
+
 /* Arrow link: underline + icon nudge on hover (on the link itself or its parent card) */
 .arrow-link_text{text-decoration:underline 1px transparent; text-underline-offset:5px; transition:text-decoration-color .2s}
 .arrow-link_icon{transition:transform .2s}
@@ -44,6 +85,21 @@ a.arrow-link_component:focus-visible .arrow-link_icon,
 .team_card:focus-within .arrow-link_icon{transform:translateX(3px)}
 @media (prefers-reduced-motion: reduce){ .team_card-image{transition:none} .team_card:hover .team_card-image{transform:none} }
 
+/* Platform charts: hovering a legend item or its line highlights that series and dims the
+   other one. Legend items and paths share data-series="actual" / "plan". */
+.platform_legend-item{cursor:default; transition:opacity .25s}
+.platform_chart path[data-series]{transition:opacity .3s,stroke-width .3s}
+.platform_chart:has([data-series="actual"]:hover) [data-series="plan"],
+.platform_chart:has([data-series="plan"]:hover) [data-series="actual"]{opacity:.25}
+.platform_chart:has([data-series="actual"]:hover) path[data-series="actual"]{stroke-width:3.4}
+.platform_chart:has([data-series="plan"]:hover) path[data-series="plan"]{stroke-width:2}
+
+/* Press item: hovering the row zooms the cover and colors the title */
+.insights_press-card:hover .insights_press-image{transform:scale(1.05)}
+.insights_press-card:hover .insights_press-title,
+.insights_press-card:focus-visible .insights_press-title{color:var(--color-brand--blue)}
+@media (prefers-reduced-motion: reduce){ .insights_press-image{transition:none} .insights_press-card:hover .insights_press-image{transform:none} }
+
 /* Team bio modal (dialog): backdrop, fade-in, no page scroll while open */
 .team_modal::backdrop{background-color:rgba(5,9,26,.6); backdrop-filter:blur(2px)}
 .team_modal[open]{animation:modal-in .25s ease-out}
@@ -63,24 +119,6 @@ html:has(.team_modal[open]){overflow:hidden}
 .form_message-success{animation:form-success-in .35s ease-out}
 @keyframes form-success-in{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){ .form_message-success{animation:none} }
-
-/* Video player (Code Embed) ------------------------------------------------- */
-/* The cover (background + play button) hides once playback starts */
-.video_component{position:relative; display:grid; place-items:center; overflow:hidden; aspect-ratio:auto; height:100%; border:1px solid rgba(160,180,255,.18); border-radius:var(--radius--medium); background-color:var(--color-purple--700)}
-.video_media{position:absolute; inset:0; z-index:1; width:100%; height:100%; background:#000; object-fit:cover; visibility:hidden}
-.video_play-button{position:relative; z-index:2; display:grid; place-items:center; width:84px; height:84px; padding:0 0 0 4px; border:0; border-radius:50%; background:#fff; color:var(--color-text--primary); box-shadow:0 0 0 10px rgba(255,255,255,.12); cursor:pointer; transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s cubic-bezier(.2,.7,.2,1)}
-.video_play-button:hover{transform:scale(1.06); box-shadow:0 0 0 14px rgba(255,255,255,.16)}
-.video_component.is-playing .video_media{visibility:visible}
-.video_component.is-playing .video_play-button{display:none}
-/* Title in the bottom-left corner of the cover */
-.video_title{position:absolute; left:24px; bottom:20px; z-index:2; color:var(--color-on-dark--primary); font-family:var(--font--heading); font-size:1rem; font-weight:600; letter-spacing:var(--tracking--heading)}
-.video_component.is-playing .video_title{display:none}
-@media (max-width:991px){ .video_component{aspect-ratio:16/9; height:auto} }
-@media (max-width:767px){
-  .video_play-button{width:55px; height:55px; padding-left:3px; box-shadow:0 0 0 6px rgba(255,255,255,.12)}
-  .video_play-button:hover{box-shadow:0 0 0 9px rgba(255,255,255,.16)}
-  .video_play-button svg{width:18px; height:18px}
-}
 
 /* Platform ring (Code Embed) ------------------------------------------------ */
 /* The ring fills clockwise in four steps (one per platform step), holds full,

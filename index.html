@@ -21,6 +21,10 @@
      custom.css: the Client-First "global-styles" embed plus local stand-ins for native Webflow features. -->
 <link rel="stylesheet" href="assets/css/webflow.css">
 <link rel="stylesheet" href="assets/css/custom.css">
+<!-- Scroll animations (Webflow: Site settings › Custom code › Head code).
+     Hides [data-animate] elements until custom.js reveals them. Skipped for reduced
+     motion; if custom.js has not started after 3s, everything is shown. -->
+<script>(function(h){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;h.classList.add('anim-ready');setTimeout(function(){if(!h.classList.contains('anim-init'))h.classList.remove('anim-ready')},3000)})(document.documentElement);</script>
 </head>
 <body>
 <div class="page-wrapper">
@@ -72,15 +76,15 @@
           <div class="hero_component">
             <div class="hero_content">
               <div class="hero_tabs" data-tabs>
-                <div class="hero_tabs-menu" role="tablist" aria-label="Select audience">
+                <div class="hero_tabs-menu" data-animate="fade-up" role="tablist" aria-label="Select audience">
                   <div class="hero_tabs-label">What we offer</div>
-                  <button class="hero_tab-link is-blue w--current" type="button" role="tab" id="hero-tab-mga" aria-controls="hero-pane-mga" aria-selected="true">MGAs</button>
+                  <button class="hero_tab-link is-blue w--current" type="button" role="tab" id="hero-tab-programs" aria-controls="hero-pane-programs" aria-selected="true">Programs</button>
                   <button class="hero_tab-link is-green" type="button" role="tab" id="hero-tab-re" aria-controls="hero-pane-re" aria-selected="false" tabindex="-1">Reinsurers</button>
                 </div>
-                <h1 class="hero_heading"><span class="hero_heading-line">Built for speed.</span> <span class="hero_heading-line">Driven with discipline.</span> <span class="hero_heading-line">Backed by strength.</span></h1>
-                <div class="hero_tabs-content">
-                  <div class="hero_tab-pane w--tab-active" role="tabpanel" id="hero-pane-mga" aria-labelledby="hero-tab-mga">
-                    <p class="hero_text">Stonehaven is a hybrid fronting carrier and a member company of Ledgebrook Inc. We provide MGAs and program administrators with AM Best A- (Excellent), FSC VIII rated paper, a structured onboarding process and timely decisions from experienced underwriters.</p>
+                <h1 class="hero_heading" data-animate-children="fade-up"><span class="hero_heading-line">Built for speed.</span> <span class="hero_heading-line">Driven with discipline.</span> <span class="hero_heading-line">Backed by strength.</span></h1>
+                <div class="hero_tabs-content" data-animate="fade-up">
+                  <div class="hero_tab-pane w--tab-active" role="tabpanel" id="hero-pane-programs" aria-labelledby="hero-tab-programs">
+                    <p class="hero_text">Stonehaven is a surplus lines carrier and a member company of Ledgebrook Inc. We provide specialty, hybrid fronting solutions on AM Best A- (Excellent), FSC VIII rated paper, with a structured onboarding process and timely decisions from experienced insurance professionals.</p>
                     <div class="hero_buttons">
                       <a class="button" href="#programs" data-topic="program">Start a program conversation</a>
                       <a class="button is-secondary" href="#about">About Stonehaven</a>
@@ -97,7 +101,7 @@
               </div>
             </div>
 
-            <aside class="hero_dashboard" aria-label="Illustration of the partner portal program dashboard">
+            <aside class="hero_dashboard" data-animate="fade-right" aria-label="Illustration of the partner portal program dashboard">
               <div class="hero_dashboard-header"><div class="hero_dashboard-title">Program dashboard</div><div class="tag is-neutral">Partner portal</div></div>
               <div class="hero_dashboard-row">
                 <div class="hero_dashboard-icon is-blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div>
@@ -119,8 +123,8 @@
                 <div class="hero_chart-plot"><svg width="100%" height="96" viewBox="0 0 300 64" preserveAspectRatio="none" style="display:block" aria-hidden="true">
                   <defs><linearGradient id="hero-chart-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A79C6" stop-opacity=".35"></stop><stop offset="1" stop-color="#3A79C6" stop-opacity="0"></stop></linearGradient></defs>
                   <line x1="0" y1="22" x2="300" y2="22" stroke="#5F6986" stroke-opacity=".5" stroke-dasharray="3 4" vector-effect="non-scaling-stroke"></line>
-                  <path d="M0 40 L30 34 L60 38 L90 30 L120 33 L150 27 L180 31 L210 26 L240 29 L270 25 L300 27 V64 H0 Z" fill="url(#hero-chart-fill)"></path>
-                  <path d="M0 40 L30 34 L60 38 L90 30 L120 33 L150 27 L180 31 L210 26 L240 29 L270 25 L300 27" fill="none" stroke="#3A79C6" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+                  <path data-draw="fade" d="M0 40 L30 34 L60 38 L90 30 L120 33 L150 27 L180 31 L210 26 L240 29 L270 25 L300 27 V64 H0 Z" fill="url(#hero-chart-fill)"></path>
+                  <path data-draw d="M0 40 L30 34 L60 38 L90 30 L120 33 L150 27 L180 31 L210 26 L240 29 L270 25 L300 27" fill="none" stroke="#3A79C6" stroke-width="2" vector-effect="non-scaling-stroke"></path>
                 </svg></div>
               </div>
               <div class="hero_dashboard-note">Illustrative only</div>
@@ -136,11 +140,11 @@
     <section class="section_proof">
       <div class="padding-global">
         <div class="container-large">
-          <ul class="proof_list" role="list">
-            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg></div><div class="proof_text"><div class="proof_title">AI-native platform</div><div class="proof_description text-size-tiny">Best-in-class technology and data infrastructure</div></div></li>
-            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></div><div class="proof_text"><div class="proof_title">Owner-grade underwriting</div><div class="proof_description text-size-tiny">Each program assessed as if fully retained</div></div></li>
-            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></div><div class="proof_text"><div class="proof_title">AM Best A- (Excellent)</div><div class="proof_description text-size-tiny">Financial Size Category VIII</div></div></li>
-            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><div class="proof_text"><div class="proof_title">Experienced leadership</div><div class="proof_description text-size-tiny">Industry veterans oversee every program</div></div></li>
+          <ul class="proof_list" data-animate-children="fade-up" role="list">
+            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="16" height="16" x="4" y="4" rx="2"></rect><rect width="6" height="6" x="9" y="9" rx="1"></rect><path d="M15 2v2"></path><path d="M15 20v2"></path><path d="M2 15h2"></path><path d="M2 9h2"></path><path d="M20 15h2"></path><path d="M20 9h2"></path><path d="M9 2v2"></path><path d="M9 20v2"></path></svg></div><div class="proof_text"><div class="proof_title">AI-native specialty insurance platform</div><div class="proof_description text-size-tiny">Sophisticated technology and data infrastructure to support decision making</div></div></li>
+            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 11 2 2 4-4"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg></div><div class="proof_text"><div class="proof_title">Disciplined review</div><div class="proof_description text-size-tiny">Rigorous evaluation of all programs</div></div></li>
+            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></div><div class="proof_text"><div class="proof_title">AM Best Rating A- (Excellent), FSC VIII</div><div class="proof_description text-size-tiny"></div></div></li>
+            <li class="proof_item"><div class="proof_icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><div class="proof_text"><div class="proof_title">Experienced leadership</div><div class="proof_description text-size-tiny">Dedicated insurance professionals with deep industry expertise</div></div></li>
           </ul>
         </div>
       </div>
@@ -153,19 +157,19 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
-              <div class="section-header_title-wrap"><div class="section-header_eyebrow">Who we work with</div><h2 class="section-header_heading" id="audiences-heading">Stonehaven serves both sides of the program relationship</h2></div>
+            <div class="section-header_component" data-animate-children="fade-up">
+              <div class="section-header_title-wrap"><div class="section-header_eyebrow">Who we work with</div><h2 class="section-header_heading" id="audiences-heading">Stonehaven partners with both sides of the program relationship</h2></div>
               <p class="section-header_text">We're selective, backing only programs that work for everyone at the table: the MGA, its reinsurers and Stonehaven. Then we stay at the table to make sure they do.</p>
             </div>
-            <div class="audiences_component">
+            <div class="audiences_component" data-animate-children="fade-up">
               <a class="audiences_card is-blue" href="#programs">
-                <h3 class="audiences_card-title">MGAs &amp; program administrators</h3>
+                <h3 class="audiences_card-title">Program <br> Administrators</h3>
                 <p class="audiences_card-text">We vet your program like it's our own, then back it with our capital, our underwriters and our technology.</p>
-                <div class="arrow-link_component is-muted"><div class="arrow-link_text">How we work with MGAs</div><div class="arrow-link_icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></div>
+                <div class="arrow-link_component is-muted"><div class="arrow-link_text">How we work with Program Administrators</div><div class="arrow-link_icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></div>
               </a>
               <div class="audiences_hub">
                 <div class="audiences_hub-line-vertical"></div>
-                <div class="audiences_hub-label is-top">MGAs get a partner, not just paper.</div>
+                <div class="audiences_hub-label is-top">Program Administrators get a partner, not just a capacity provider.</div>
                 <div class="audiences_hub-node">
                   <div class="audiences_hub-line-horizontal"></div>
                   <!-- Stonehaven's own share, shown as a ring segment -->
@@ -178,8 +182,8 @@
                 </div>
               </div>
               <a class="audiences_card is-green" href="#reinsurers">
-                <h3 class="audiences_card-title">Reinsurers &amp; capacity providers</h3>
-                <p class="audiences_card-text">Consistent underwriting standards, current data on the programs you support, and reinsurance security controls built into our operations.</p>
+                <h3 class="audiences_card-title">Reinsurers & Capacity Providers</h3>
+                <p class="audiences_card-text">Consistent underwriting standards, current data on the programs you reinsure, and operational support.</p>
                 <div class="arrow-link_component is-green"><div class="arrow-link_text">How we work with reinsurers</div><div class="arrow-link_icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></div>
               </a>
             </div>
@@ -189,34 +193,24 @@
     </section>
 
     <!-- ================================================================
-         The Stonehaven way (quote + video)
+         The Stonehaven way (portrait + quote)
          ================================================================ -->
     <section class="section_way" id="stonehaven-way" aria-labelledby="way-heading">
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="way_header"><div class="section-header_eyebrow is-alternate">The Stonehaven way</div></div>
-            <div class="way_component">
-              <div class="way_content">
-                <h2 class="way_heading" id="way-heading">What we stand for</h2>
-                <p class="way_text">Anyone can rent out paper. Hear why we set out to build something different, and what that means for every partner we back.</p>
-                <blockquote class="way_quote">
-                  <div class="way_quote-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></div>
-                  <p class="way_quote-text text-size-large">&#8220;We underwrite the underwriter, then we stay in the room. Substance over paper, every time.&#8221;</p>
-                  <cite class="way_quote-author">Dennis Sparks, Managing Director of Stonehaven</cite>
-                </blockquote>
-              </div>
-              <div class="way_video">
-                <!-- Webflow: Code Embed (custom video player, styles in custom.css) -->
-                <div class="video_component" id="way-video">
-                  <video class="video_media" src="assets/video/placeholder.mp4" preload="metadata" playsinline aria-label="The Stonehaven way, with Dennis Sparks, Managing Director of Stonehaven"></video>
-                  <button class="video_play-button" type="button" aria-label="Play video: The Stonehaven way">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
-                  </button>
-                  <div class="video_title">The Stonehaven way</div>
-                </div>
-              </div>
+            <div class="section-header_component" data-animate-children="fade-up">
+              <div class="section-header_title-wrap"><div class="section-header_eyebrow is-alternate">The Stonehaven way</div><h2 class="section-header_heading is-alternate" id="way-heading">What we stand for</h2></div>
+              <p class="section-header_text is-alternate">Why we set out to build something different, and what that means for every program we write.</p>
             </div>
+            <figure class="way_component" data-animate="fade-up">
+              <div class="way_media"><img class="way_image" src="assets/img/team/dennis-sparks.avif" alt="Dennis Sparks, Managing Director of Stonehaven" width="1086" height="1448" loading="lazy"></div>
+              <div class="way_content">
+                <div class="way_quote-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"></path></svg></div>
+                <blockquote class="way_quote"><p class="way_quote-text heading-style-h4">&#8220;We underwrite the underwriter, then we stay in the room. Substance over paper, every time.&#8221;</p></blockquote>
+                <figcaption class="way_quote-footer"><cite class="way_quote-author">Dennis Sparks</cite><span class="way_quote-role">Managing Director of Stonehaven</span></figcaption>
+              </div>
+            </figure>
           </div>
         </div>
       </div>
@@ -229,18 +223,18 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
-              <div class="section-header_title-wrap"><div class="section-header_eyebrow">For MGAs &amp; program administrators</div><h2 class="section-header_heading" id="programs-heading">Great underwriters deserve more than paper</h2></div>
-              <p class="section-header_text">We share risk in every program we back, so we're invested in its success, with rated capacity, fast answers and experienced underwriters along the way.</p>
+            <div class="section-header_component" data-animate-children="fade-up">
+              <div class="section-header_title-wrap"><div class="section-header_eyebrow">For Program Administrators</div><h2 class="section-header_heading" id="programs-heading">Great program administrators deserve more than paper</h2></div>
+              <p class="section-header_text">We share risk in every program we back, so we're invested in its success, with rated capacity, fast answers and experienced insurance professionals along the way.</p>
             </div>
 
             <div class="programs_benefits" role="group" aria-label="How Stonehaven backs program partners">
-              <div class="programs_pillar-list">
-                <div class="programs_pillar is-first"><div class="programs_pillar-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></div><h3 class="programs_pillar-title heading-style-h5">Capacity to build on</h3><p class="programs_pillar-text text-size-small">A- (Excellent), FSC VIII rated paper and established reinsurance relationships, so a strong program has room to grow.</p></div>
+              <div class="programs_pillar-list" data-animate-children="fade-up">
+                <div class="programs_pillar is-first"><div class="programs_pillar-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg></div><h3 class="programs_pillar-title heading-style-h5">Capacity to build on</h3><p class="programs_pillar-text text-size-small">A- (Excellent), FSC VIII rated paper and quality reinsurance relationships, so a strong program has room to grow.</p></div>
                 <div class="programs_pillar"><div class="programs_pillar-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></div><h3 class="programs_pillar-title heading-style-h5">Expertise at every stage</h3><p class="programs_pillar-text text-size-small">Seasoned insurance professionals vet each program up front, then stay engaged long after it launches.</p></div>
-                <div class="programs_pillar is-last"><div class="programs_pillar-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></div><h3 class="programs_pillar-title heading-style-h5">Speed without shortcuts</h3><p class="programs_pillar-text text-size-small">Reviews run in parallel on our technology platform, so decisions come quickly and rigor stays intact.</p></div>
+                <div class="programs_pillar is-last"><div class="programs_pillar-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg></div><h3 class="programs_pillar-title heading-style-h5">Speed without shortcuts</h3><p class="programs_pillar-text text-size-small">Every review is led by seasoned insurance professionals, with our full technology platform behind them. Decisions come fast. Rigor never slips.</p></div>
               </div>
-              <div class="programs_orbit" role="group" aria-label="The Ledgebrook technology platform supports the whole partnership">
+              <div class="programs_orbit" data-animate="fade" role="group" aria-label="The Ledgebrook technology platform supports the whole partnership">
                 <!-- Webflow: Code Embed (animated ring, styles in custom.css) -->
                 <div class="programs_orbit-embed"><svg class="orbit-svg" viewBox="0 0 400 400" aria-hidden="true">
                   <defs>
@@ -261,7 +255,9 @@
                   <text class="orbit-label orbit-label--3" text-anchor="middle"><textPath href="#orbit-p3" startOffset="50%">Connected data</textPath></text>
                   <text class="orbit-label orbit-label--4" text-anchor="middle"><textPath href="#orbit-p4" startOffset="50%">Live program scorecard</textPath></text>
                 </svg></div>
-                <div class="programs_orbit-center"><div class="programs_orbit-logo"><svg width="26" height="32" viewBox="0 2 56 68" fill="#2B8FFF" aria-hidden="true"><path d="M13.1 2H0V70H13.1V2Z"></path><path d="M31 70H17.9C17.9 68.3905 18.2 66.6805 18.6 64.3669C19.1 61.2485 19.8 57.3254 19.8 53C19.8 49.7811 19.4 47.4675 18.9 45.0533C18.4 42.5385 17.9 39.7219 17.9 36C17.9 32.5799 18.4 29.5621 18.9 26.5444C19.4 23.929 19.8 21.4142 19.8 19C19.8 15.7811 19.2 11.7574 18.6 8.43787C18.2 5.72189 17.8 3.60947 17.8 2H31C31 2.70414 31.3 4.81657 31.6 6.62722C32.2 10.3491 32.9 14.9763 32.9 19.1006C32.9 22.6213 32.4 25.7396 31.8 28.7574C31.4 31.3728 30.9 33.787 30.9 36.2012C30.9 38.716 31.3 40.7278 31.7 43.0414C32.2 45.7574 32.8 48.8757 32.8 53.3018C32.8 58.6331 32 63.361 31.4 66.7811C31.3 67.787 31 69.497 31 70Z"></path><path d="M50 70H36.9C36.9 63.9 39.2 60.6 40.9 58.1C42.2 56.3 42.7 55.4 42.7 53C42.7 50.6 42.1 49.8 40.9 47.9C39.2 45.5 36.9 42.1 36.9 36C36.9 29.9 39.2 26.6 40.9 24.1C42.2 22.3 42.7 21.4 42.7 19C42.7 16.6 42.1 15.8 40.9 13.9C39.2 11.5 36.9 8.1 36.9 2H50C50 4.4 50.6 5.2 51.8 7.1C53.5 9.5 55.8 12.9 55.8 19C55.8 25.1 53.5 28.4 51.8 30.9C50.5 32.7 50 33.6 50 36C50 38.4 50.6 39.2 51.8 41.1C53.5 43.5 55.8 46.9 55.8 53C55.8 59.1 53.5 62.4 51.8 64.9C50.6 66.8 50 67.6 50 70Z"></path></svg></div><div class="programs_orbit-title"><span class="programs_orbit-title-line">Ledgebrook</span> technology platform</div></div>
+                <div class="programs_orbit-center"><div class="programs_orbit-logo">
+                  <img class="" src="assets/img/stonehaven-mark.png" alt="">
+                </div><div class="programs_orbit-title">Technology <br> Platform</div></div>
                 <!-- Text version of the steps: read by screen readers, shown as a numbered list on mobile -->
                 <ol class="programs_orbit-steps" role="list">
                   <li class="programs_orbit-step"><span class="programs_orbit-step-number" aria-hidden="true">1</span>Secure data room</li>
@@ -272,25 +268,8 @@
               </div>
             </div>
 
-            <div class="programs_spec">
-              <div class="programs_appetite">
-                <h3 class="programs_appetite-title">Underwriting appetite</h3>
-                <div class="programs_appetite-grid">
-                  <div class="programs_appetite-item"><h4 class="programs_appetite-label heading-style-h6">Lines of business</h4><p class="programs_appetite-value heading-style-h5">Property and casualty</p></div>
-                  <div class="programs_appetite-item"><h4 class="programs_appetite-label heading-style-h6">Paper</h4><p class="programs_appetite-value heading-style-h5">E&amp;S</p></div>
-                  <div class="programs_appetite-item"><h4 class="programs_appetite-label heading-style-h6">States</h4><p class="programs_appetite-value heading-style-h5">45+ and growing</p></div>
-                </div>
-              </div>
-              <h3 class="programs_uses-title heading-style-h6">How partners use our paper</h3>
-              <div class="programs_uses-grid">
-                <div class="programs_use"><div class="programs_use-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path><rect width="20" height="14" x="2" y="6" rx="2"></rect></svg></div><h4 class="programs_use-title heading-style-h5">Programs</h4><p class="programs_use-text text-size-small">Fronting capacity for MGA and program administrator business.</p></div>
-                <div class="programs_use"><div class="programs_use-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></div><h4 class="programs_use-title heading-style-h5">Captives</h4><p class="programs_use-text text-size-small">Rated fronting for captives that want to keep more of their own risk.</p></div>
-                <div class="programs_use"><div class="programs_use-icon icon-tile"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg></div><h4 class="programs_use-title heading-style-h5">Sidecars &amp; SPVs</h4><p class="programs_use-text text-size-small">Fronting support for sidecars and special purpose vehicles.</p></div>
-              </div>
-            </div>
-
-            <aside class="cta-banner_component" aria-labelledby="programs-cta-heading">
-              <div class="cta-banner_content"><h3 class="cta-banner_heading heading-style-h4" id="programs-cta-heading">Have a program in mind?</h3><p class="cta-banner_text text-size-small">A brief introduction is all it takes to begin. No submission materials needed; one of our underwriters will follow up to arrange a call if we see a mutual fit.</p></div>
+            <aside class="cta-banner_component" data-animate="fade-up" aria-labelledby="programs-cta-heading">
+              <div class="cta-banner_content"><h3 class="cta-banner_heading heading-style-h4" id="programs-cta-heading">Have a program in mind?</h3><p class="cta-banner_text text-size-small">A brief introduction is all it takes to begin. No submission materials needed; one of our team members will follow up to arrange a call if we see a mutual fit.</p></div>
               <a class="button is-purple" href="#contact" data-topic="program">Start a conversation</a>
             </aside>
           </div>
@@ -305,20 +284,20 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
-              <div class="section-header_title-wrap"><div class="section-header_eyebrow is-green">For reinsurers &amp; capacity providers</div><h2 class="section-header_heading is-alternate" id="reinsurers-heading">Underwriting discipline backed by our own capital</h2></div>
+            <div class="section-header_component" data-animate-children="fade-up">
+              <div class="section-header_title-wrap"><div class="section-header_eyebrow is-green">For Reinsurers & Capacity Providers</div><h2 class="section-header_heading is-green" id="reinsurers-heading">Underwriting discipline that protects the capital behind it</h2></div>
               <p class="section-header_text is-gray">Speed only matters if you stay on the track. We underwrite every program as if we kept all of it, because we're accountable for all of it. Your capital gets the scrutiny we'd give our own.</p>
               <a class="button is-green" href="#contact" data-topic="capacity">Request a capacity briefing</a>
             </div>
-            <div class="reinsurers_cards">
+            <div class="reinsurers_cards" data-animate-children="fade-up">
               <div class="reinsurers_card"><div class="reinsurers_card-icon icon-tile is-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="6"></circle><path d="M18.09 10.37A6 6 0 1 1 10.34 18"></path><path d="M7 6h1v4"></path><path d="m16.71 13.88.7.71-2.82 2.82"></path></svg></div><h3 class="reinsurers_card-title heading-style-h3">Our capital is in every program</h3><div class="reinsurers_card-divider"></div><p class="reinsurers_card-text text-size-small">We share risk in every program we front and underwrite it as if we kept it all. Our interests are aligned: we win and lose together.</p></div>
               <div class="reinsurers_card"><div class="reinsurers_card-icon icon-tile is-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"></path><circle cx="12" cy="12" r="3"></circle></svg></div><h3 class="reinsurers_card-title heading-style-h3">Oversight that never switches off</h3><div class="reinsurers_card-divider"></div><p class="reinsurers_card-text text-size-small">Expert judgment and live program data work in tandem, so issues surface early and you stay informed on the programs you back.</p></div>
               <div class="reinsurers_card"><div class="reinsurers_card-icon icon-tile is-green"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path><path d="m9 12 2 2 4-4"></path></svg></div><h3 class="reinsurers_card-title heading-style-h3">Security we can stand behind</h3><div class="reinsurers_card-divider"></div><p class="reinsurers_card-text text-size-small">Rigorous collateral and counterparty discipline, built into how we operate.</p></div>
             </div>
             <div class="reinsurers_divider"></div>
-            <div class="reinsurers_facts" aria-label="Financial strength and licensing">
+            <div class="reinsurers_facts" data-animate-children="fade-up" aria-label="Financial strength and licensing">
               <div class="reinsurers_fact"><div class="reinsurers_fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"></path><circle cx="12" cy="8" r="6"></circle></svg></div><div class="reinsurers_fact-content"><div class="reinsurers_fact-label">AM Best rating</div><div class="reinsurers_fact-value">A- (Excellent), FSC VIII</div><div class="reinsurers_fact-note text-size-tiny">Assigned September 2026</div></div></div>
-              <div class="reinsurers_fact"><div class="reinsurers_fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></div><div class="reinsurers_fact-content"><div class="reinsurers_fact-label">Domicile</div><div class="reinsurers_fact-value">Delaware</div><div class="reinsurers_fact-note text-size-tiny">Domestic insurer with a certificate of authority</div></div></div>
+              <div class="reinsurers_fact"><div class="reinsurers_fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg></div><div class="reinsurers_fact-content"><div class="reinsurers_fact-label">Domicile</div><div class="reinsurers_fact-value">Delaware</div><div class="reinsurers_fact-note text-size-tiny">Domestic surplus lines insurer</div></div></div>
               <div class="reinsurers_fact"><div class="reinsurers_fact-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"></path><path d="M14 2v4a2 2 0 0 0 2 2h4"></path><path d="m9 15 2 2 4-4"></path></svg></div><div class="reinsurers_fact-content"><div class="reinsurers_fact-label">Market access & eligibility</div><div class="reinsurers_fact-value">45+ and growing</div><div class="reinsurers_fact-note text-size-tiny">Expanding state footprint</div></div></div>
             </div>
           </div>
@@ -333,9 +312,11 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-small">
-            <div class="section-header_component is-flush">
-              <div class="section-header_title-wrap"><h2 class="section-header_heading claims_heading" id="claims-heading">Claims are where promises are kept</h2></div>
-              <p class="section-header_text claims_text">Every claim on our paper carries our name. We work hand in hand with our TPA partners and own every outcome. <a class="claims_link" href="#claims-philosophy">Our approach to claims</a></p>
+            <div class="claims_component" data-animate="fade-up">
+              <div class="section-header_component is-flush">
+                <div class="section-header_title-wrap"><div class="section-header_eyebrow is-green">Claims</div><h2 class="section-header_heading is-green" id="claims-heading">Our policies, our claims.</h2></div>
+                <p class="section-header_text is-green heading-style-h5">We work closely with our TPA partners and maintain oversight over claims handling.</p>
+              </div>
             </div>
           </div>
         </div>
@@ -349,22 +330,22 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
+            <div class="section-header_component" data-animate-children="fade-up">
               <div class="section-header_title-wrap"><div class="section-header_eyebrow">Platform</div><h2 class="section-header_heading" id="platform-heading">AI-native from day one</h2></div>
-              <p class="section-header_text is-wide">Stonehaven runs on the platform that powers Ledgebrook. Technology flags what matters early and our underwriters act on it, so partners get faster decisions and a clear view of their program without chasing spreadsheets.</p>
+              <p class="section-header_text is-wide">Our platform flags what matters early and our underwriters act on it, so partners get faster decisions and a clear view of their program without chasing spreadsheets.</p>
             </div>
-            <div class="platform_portal" aria-label="Illustration of the partner portal">
+            <div class="platform_portal" data-animate="fade-up" aria-label="Illustration of the partner portal">
               <div class="platform_portal-header"><div class="platform_portal-title">Sample program: Contractors GL</div><div class="tag is-neutral">Partner portal preview</div><div class="platform_portal-note">Illustrative only</div></div>
               <div class="platform_portal-body">
                 <div class="platform_portal-column">
                   <h3 class="platform_column-title heading-style-h6">Performance</h3>
                   <div class="platform_chart">
-                    <div class="platform_chart-header"><div class="platform_chart-title">Premium</div><div class="platform_legend"><div class="platform_legend-item"><div class="platform_legend-dot"></div><div>Actual</div></div><div class="platform_legend-item"><div class="platform_legend-dot is-plan"></div><div>Plan</div></div></div></div>
-                    <div class="platform_chart-plot"><svg viewBox="0 0 240 64" preserveAspectRatio="none" style="flex:1;width:100%;height:auto;min-height:0;display:block;overflow:visible" aria-hidden="true"><path d="M0 56 L240 12" stroke="#FFB481" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path><path d="M0 58 C40 52 60 44 90 40 S150 26 180 22 S220 14 240 10" stroke="#B27CFF" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"></path></svg></div>
+                    <div class="platform_chart-header"><div class="platform_chart-title">Premium</div><div class="platform_legend"><div class="platform_legend-item" data-series="actual"><div class="platform_legend-dot"></div><div>Actual</div></div><div class="platform_legend-item" data-series="plan"><div class="platform_legend-dot is-plan"></div><div>Plan</div></div></div></div>
+                    <div class="platform_chart-plot"><svg viewBox="0 0 240 64" preserveAspectRatio="none" style="flex:1;width:100%;height:auto;min-height:0;display:block;overflow:visible" aria-hidden="true"><path data-series="plan" data-draw="fade" d="M0 56 L240 12" stroke="#FFB481" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path><path data-series="actual" data-draw d="M0 58 C40 52 60 44 90 40 S150 26 180 22 S220 14 240 10" stroke="#B27CFF" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"></path></svg></div>
                   </div>
                   <div class="platform_chart is-last">
-                    <div class="platform_chart-header"><div class="platform_chart-title">Losses</div><div class="platform_legend"><div class="platform_legend-item"><div class="platform_legend-dot"></div><div>Actual</div></div><div class="platform_legend-item"><div class="platform_legend-dot is-plan"></div><div>Expected</div></div></div></div>
-                    <div class="platform_chart-plot"><svg viewBox="0 0 240 64" preserveAspectRatio="none" style="flex:1;width:100%;height:auto;min-height:0;display:block;overflow:visible" aria-hidden="true"><path d="M0 54 L240 18" stroke="#FFB481" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path><path d="M0 58 C50 54 80 48 110 44 S170 36 200 32 S230 28 240 26" stroke="#B27CFF" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"></path></svg></div>
+                    <div class="platform_chart-header"><div class="platform_chart-title">Losses</div><div class="platform_legend"><div class="platform_legend-item" data-series="actual"><div class="platform_legend-dot"></div><div>Actual</div></div><div class="platform_legend-item" data-series="plan"><div class="platform_legend-dot is-plan"></div><div>Expected</div></div></div></div>
+                    <div class="platform_chart-plot"><svg viewBox="0 0 240 64" preserveAspectRatio="none" style="flex:1;width:100%;height:auto;min-height:0;display:block;overflow:visible" aria-hidden="true"><path data-series="plan" data-draw="fade" d="M0 54 L240 18" stroke="#FFB481" stroke-dasharray="4 4" fill="none" vector-effect="non-scaling-stroke"></path><path data-series="actual" data-draw d="M0 58 C50 54 80 48 110 44 S170 36 200 32 S230 28 240 26" stroke="#B27CFF" stroke-width="2.4" fill="none" vector-effect="non-scaling-stroke"></path></svg></div>
                   </div>
                 </div>
                 <div class="platform_portal-column is-last">
@@ -392,7 +373,7 @@
                 </div>
               </div>
             </div>
-            <aside class="cta-banner_component" id="portal" aria-labelledby="portal-heading">
+            <aside class="cta-banner_component" data-animate="fade-up" id="portal" aria-labelledby="portal-heading">
               <div class="cta-banner_content"><h3 class="cta-banner_heading heading-style-h4" id="portal-heading">Already a Stonehaven partner?</h3><p class="cta-banner_text text-size-small">Submit bordereaux, track referrals and review your program scorecard.</p></div>
               <a class="button is-purple" href="#portal">Sign in to the partner portal</a>
             </aside>
@@ -408,12 +389,12 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component is-compact">
-              <div class="section-header_title-wrap"><div class="section-header_eyebrow is-alternate">About</div><h2 class="section-header_heading is-alternate" id="about-heading">Stonehaven brings Ledgebrook speed as a fronting carrier</h2></div>
-              <p class="section-header_text is-alternate is-wide">Same culture, same technology, a new lane: keeping MGAs moving fast and reinsurers confident.</p>
+            <div class="section-header_component is-compact" data-animate-children="fade-up">
+              <div class="section-header_title-wrap"><div class="section-header_eyebrow is-alternate">About</div><h2 class="section-header_heading is-alternate is-wide" id="about-heading">Stonehaven brings Ledgebrook speed to specialty, hybrid fronting solutions</h2></div>
+              <p class="section-header_text is-alternate is-wide">Same culture, same technology, a new lane: keeping programs moving fast and reinsurers confident.</p>
             </div>
             <div class="about_family">
-              <ul class="about_family-list" role="list" aria-label="Ledgebrook group companies">
+              <ul class="about_family-list" data-animate-children="fade-up" role="list" aria-label="Ledgebrook group companies">
                 <li class="about_family-item">
                   <a class="about_family-card" href="https://www.ledgebrook.com/" target="_blank" rel="noopener">
                     <div class="about_family-logo"><svg width="20" height="24" viewBox="0 2 56 68" fill="#2B8FFF" aria-hidden="true"><path d="M13.1 2H0V70H13.1V2Z"></path><path d="M31 70H17.9C17.9 68.3905 18.2 66.6805 18.6 64.3669C19.1 61.2485 19.8 57.3254 19.8 53C19.8 49.7811 19.4 47.4675 18.9 45.0533C18.4 42.5385 17.9 39.7219 17.9 36C17.9 32.5799 18.4 29.5621 18.9 26.5444C19.4 23.929 19.8 21.4142 19.8 19C19.8 15.7811 19.2 11.7574 18.6 8.43787C18.2 5.72189 17.8 3.60947 17.8 2H31C31 2.70414 31.3 4.81657 31.6 6.62722C32.2 10.3491 32.9 14.9763 32.9 19.1006C32.9 22.6213 32.4 25.7396 31.8 28.7574C31.4 31.3728 30.9 33.787 30.9 36.2012C30.9 38.716 31.3 40.7278 31.7 43.0414C32.2 45.7574 32.8 48.8757 32.8 53.3018C32.8 58.6331 32 63.361 31.4 66.7811C31.3 67.787 31 69.497 31 70Z"></path><path d="M50 70H36.9C36.9 63.9 39.2 60.6 40.9 58.1C42.2 56.3 42.7 55.4 42.7 53C42.7 50.6 42.1 49.8 40.9 47.9C39.2 45.5 36.9 42.1 36.9 36C36.9 29.9 39.2 26.6 40.9 24.1C42.2 22.3 42.7 21.4 42.7 19C42.7 16.6 42.1 15.8 40.9 13.9C39.2 11.5 36.9 8.1 36.9 2H50C50 4.4 50.6 5.2 51.8 7.1C53.5 9.5 55.8 12.9 55.8 19C55.8 25.1 53.5 28.4 51.8 30.9C50.5 32.7 50 33.6 50 36C50 38.4 50.6 39.2 51.8 41.1C53.5 43.5 55.8 46.9 55.8 53C55.8 59.1 53.5 62.4 51.8 64.9C50.6 66.8 50 67.6 50 70Z"></path></svg></div>
@@ -432,11 +413,11 @@
                   <div class="about_family-card is-current">
                     <div class="about_family-logo"><img class="about_family-logo-image" src="assets/img/stonehaven-mark.png" alt=""></div>
                     <div class="about_family-name">Stonehaven</div>
-                    <div class="about_family-role text-size-small is-current">Hybrid fronting carrier</div>
+                    <div class="about_family-role text-size-small is-current">Surplus lines carrier providing specialty, hybrid fronting solutions</div>
                   </div>
                 </li>
               </ul>
-              <p class="about_note text-size-small">One family, one ambition: faster, stronger specialty insurance. Each company runs its own book while protecting yours.</p>
+              <p class="about_note text-size-small" data-animate="fade-up">One family, one ambition: faster, stronger specialty insurance. Independence preserved. Opportunities expanded.</p>
             </div>
           </div>
         </div>
@@ -450,12 +431,12 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
+            <div class="section-header_component" data-animate-children="fade-up">
               <div class="section-header_title-wrap"><div class="section-header_eyebrow">Our team</div><h2 class="section-header_heading is-wide" id="team-heading">The people behind Stonehaven</h2></div>
               <p class="section-header_text is-wide">Specialists in program underwriting, operations, reinsurance, claims, compliance and legal, working as one team.</p>
             </div>
-            <ul class="team_list" role="list">
-              <li class="team_card is-large">
+            <ul class="team_list" data-animate-children="fade-up" role="list">
+              <li class="team_card">
                 <img class="team_card-image" src="assets/img/team/dennis-sparks.avif" alt="" width="1086" height="1448" loading="lazy">
                 <div class="team_card-blur"><div class="team_card-blur-layer"></div><div class="team_card-blur-layer is-2"></div><div class="team_card-blur-layer is-3"></div></div>
                 <div class="team_card-overlay"></div>
@@ -479,7 +460,7 @@
                   </div>
                 </dialog>
               </li>
-              <li class="team_card is-large">
+              <li class="team_card">
                 <img class="team_card-image" src="assets/img/team/shawn-beckler.avif" alt="" width="1086" height="1448" loading="lazy">
                 <div class="team_card-blur"><div class="team_card-blur-layer"></div><div class="team_card-blur-layer is-2"></div><div class="team_card-blur-layer is-3"></div></div>
                 <div class="team_card-overlay"></div>
@@ -503,7 +484,7 @@
                   </div>
                 </dialog>
               </li>
-              <li class="team_card is-large">
+              <li class="team_card">
                 <img class="team_card-image" src="assets/img/team/jessica-kernan.avif" alt="" width="1086" height="1448" loading="lazy">
                 <div class="team_card-blur"><div class="team_card-blur-layer"></div><div class="team_card-blur-layer is-2"></div><div class="team_card-blur-layer is-3"></div></div>
                 <div class="team_card-overlay"></div>
@@ -704,7 +685,7 @@
                 </dialog>
               </li>
             </ul>
-            <aside class="cta-banner_component is-light" id="careers" aria-labelledby="careers-heading">
+            <aside class="cta-banner_component is-light is-team-row" data-animate="fade-up" id="careers" aria-labelledby="careers-heading">
               <div class="cta-banner_content"><h3 class="cta-banner_heading is-light heading-style-h4" id="careers-heading">Careers at Stonehaven</h3><p class="cta-banner_text is-light text-size-small">We are building our team across program underwriting, actuarial, reinsurance and claims. Stonehaven shares the culture and resources of Ledgebrook Inc.</p></div>
               <a class="button is-blue" href="#careers">View open roles</a>
             </aside>
@@ -720,17 +701,16 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="section-header_component">
+            <div class="section-header_component" data-animate-children="fade-up">
               <div class="section-header_title-wrap"><div class="section-header_eyebrow is-alternate">Insights</div><h2 class="section-header_heading is-alternate" id="insights-heading">The latest from Stonehaven</h2></div>
             </div>
-            <div class="insights_component">
+            <div class="insights_component" data-animate-children="fade-up">
               <div class="insights_card" id="press">
                 <div class="insights_card-header"><h3 class="insights_card-title heading-style-h4">Press</h3><a class="arrow-link_component" href="https://www.ledgebrook.com/press" target="_blank" rel="noopener"><div class="arrow-link_text">View more</div><div class="arrow-link_icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></div></a></div>
                 <ul class="insights_press-list" role="list">
-                  <li class="insights_press-item is-first"><time class="insights_press-date" datetime="2026-11-19">November 19, 2026</time><a class="insights_press-link" href="https://www.ledgebrook.com/press-release/ledgebrook-expands-leadership-with-ed-oreilly-as-vice-chairman" target="_blank" rel="noopener">Ledgebrook expands leadership with appointment of Former Citadel Partner Ed O&#8217;Reilly as Vice Chairman</a></li>
-                  <li class="insights_press-item"><time class="insights_press-date" datetime="2026-10-07">October 7, 2026</time><a class="insights_press-link" href="https://www.ledgebrook.com/press-release/ledgebrook-raises-usd-200-million" target="_blank" rel="noopener">Ledgebrook raises USD 200 million in primary equity financing co-led by Allianz X to scale AI-native specialty insurance platform</a></li>
-                  <li class="insights_press-item"><time class="insights_press-date" datetime="2026-10-06">October 6, 2026</time><a class="insights_press-link" href="https://www.ledgebrook.com/press-release/ledgebrook-named-to-the-2026-insurtech100" target="_blank" rel="noopener">Ledgebrook Named to the 2026 InsurTech100</a></li>
-                  <li class="insights_press-item"><time class="insights_press-date" datetime="2026-09-30">September 30, 2026</time><a class="insights_press-link" href="https://www.theinsurer.com/e-and-s/news/exclusive-ledgebrook-to-enter-es-property-with-halsey-team-from-lexington-2026-09-30/" target="_blank" rel="noopener">Ledgebrook to enter E&amp;S property with Halsey team from Lexington</a></li>
+                  <li class="insights_press-item is-first"><a class="insights_press-card" href="https://www.ledgebrook.com/press-release/ledgebrook-named-to-the-generalists-inaugural-generational-25" target="_blank" rel="noopener"><div class="insights_press-media"><img class="insights_press-image" src="assets/img/press/generalist-generational-25.avif" alt="" width="736" height="470" loading="lazy"></div><div class="insights_press-content"><time class="insights_press-date" datetime="2026-12-10">December 10, 2026</time><div class="insights_press-title">Ledgebrook named to The Generalist&#8217;s Inaugural Generational 25</div></div></a></li>
+                  <li class="insights_press-item"><a class="insights_press-card" href="https://www.ledgebrook.com/press-release/ledgebrook-appoints-tom-hutton-to-board-of-directors" target="_blank" rel="noopener"><div class="insights_press-media"><img class="insights_press-image" src="assets/img/press/tom-hutton-board.avif" alt="" width="736" height="470" loading="lazy"></div><div class="insights_press-content"><time class="insights_press-date" datetime="2026-12-08">December 8, 2026</time><div class="insights_press-title">Ledgebrook appoints Insurance Veteran Tom Hutton to Board of Directors</div></div></a></li>
+                  <li class="insights_press-item"><a class="insights_press-card" href="https://www.theinsurer.com/program-manager/news/ledgebrook-expands-product-suite-after-allianz-backing-pushes-back-against-2026-11-24/" target="_blank" rel="noopener"><div class="insights_press-media"><img class="insights_press-image" src="assets/img/press/allianz-product-suite.avif" alt="" width="736" height="470" loading="lazy"></div><div class="insights_press-content"><time class="insights_press-date" datetime="2026-11-24">November 24, 2026</time><div class="insights_press-title">Ledgebrook expands product suite after Allianz backing</div></div></a></li>
                 </ul>
                 <a class="insights_press-contact" href="mailto:press@stonehavenspecialty.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Press inquiries</a>
               </div>
@@ -759,11 +739,11 @@
       <div class="padding-global">
         <div class="container-large">
           <div class="padding-section-large">
-            <div class="contact_component" id="contact">
+            <div class="contact_component" id="contact" data-animate="fade-up">
               <div class="contact_content">
                 <div class="section-header_eyebrow is-alternate">Contact us</div>
                 <h2 class="contact_heading" id="contact-heading">How can we help?</h2>
-                <p class="contact_text">For program and reinsurance capacity inquiries, please complete the form and the appropriate team will respond.</p>
+                <p class="contact_text">For program and reinsurance capacity inquiries, please complete the form and the appropriate team member will respond.</p>
               </div>
               <div class="contact_form-wrapper">
                 <div class="form_component">
@@ -810,7 +790,7 @@
         <div class="footer_top">
           <div class="footer_brand-column">
             <div class="footer_brand"><img class="footer_logo" src="assets/img/stonehaven-mark.png" alt=""><div class="footer_brand-name">Stonehaven</div></div>
-            <p class="footer_description text-size-small">A hybrid fronting carrier for specialty programs. A member company of Ledgebrook Inc.</p>
+            <p class="footer_description text-size-small">A surplus lines carrier providing specialty, hybrid fronting solutions for specialty programs. A member company of Ledgebrook Inc.</p>
           </div>
           <div class="footer_column">
             <h4 class="footer_heading heading-style-h6">Partners</h4>
