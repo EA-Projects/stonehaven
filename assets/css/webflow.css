@@ -94,9 +94,9 @@ p{max-width:62ch; margin:0 0 1em}
    Webflow: each line below is both the tag style ("All H1 Headings"…) and
    the Client-First utility class with the same values.
    -------------------------------------------------------------------------- */
-h1,.heading-style-h1{font-family:var(--font--heading); font-size:clamp(2.5rem,4vw,3.375rem); font-weight:700; line-height:1.12; letter-spacing:var(--tracking--heading)}
-h2,.heading-style-h2{font-family:var(--font--heading); font-size:clamp(2.125rem,3.25vw,2.75rem); font-weight:700; line-height:1.08; letter-spacing:var(--tracking--heading)}
-h3,.heading-style-h3{font-family:var(--font--heading); font-size:clamp(1.75rem,2.6vw,2.2rem); font-weight:700; line-height:1.2; letter-spacing:var(--tracking--heading)}
+h1,.heading-style-h1{font-family:var(--font--heading); font-size:clamp(2.5rem,4vw,3.375rem); font-weight:600; line-height:1.12; letter-spacing:var(--tracking--heading)}
+h2,.heading-style-h2{font-family:var(--font--heading); font-size:clamp(2.125rem,3.25vw,2.75rem); font-weight:600; line-height:1.08; letter-spacing:var(--tracking--heading)}
+h3,.heading-style-h3{font-family:var(--font--heading); font-size:clamp(1.75rem,2.6vw,2.2rem); font-weight:600; line-height:1.2; letter-spacing:var(--tracking--heading)}
 h4,.heading-style-h4{font-family:var(--font--heading); font-size:clamp(1.5rem,2.05vw,1.75rem); font-weight:600; line-height:1.3; letter-spacing:var(--tracking--heading)}
 h5,.heading-style-h5{font-family:var(--font--heading); font-size:clamp(1.25rem,1.6vw,1.375rem); font-weight:600; line-height:1.3; letter-spacing:var(--tracking--heading)}
 h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight:600; line-height:1.2; letter-spacing:var(--tracking--body)}
@@ -163,6 +163,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .section-header_component{display:flex; flex-direction:column; align-items:center; gap:24px; margin-bottom:64px; text-align:center}
 .section-header_component.is-compact{margin-bottom:40px}
 .section-header_component.is-flush{margin-bottom:0}
+/* Left-aligned header, for headers placed inside a component (Stonehaven way) */
+.section-header_component.is-left{align-items:flex-start; gap:12px; text-align:left}
 .section-header_eyebrow{display:inline-block; margin-bottom:16px; color:var(--color-brand--blue); font-family:var(--font--body); font-size:.9rem; font-weight:400; line-height:normal}
 .section-header_eyebrow.is-alternate{color:var(--color-brand--sky)}
 .section-header_eyebrow.is-green{color:var(--color-green--100)}
@@ -175,25 +177,31 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .section-header_text.is-alternate{color:var(--color-on-dark--secondary)}
 .section-header_text.is-gray{color:var(--color-gray--300)}
 .section-header_text.is-green{color:var(--color-green--100)}
+.section-header_text.is-green-dark{color:var(--color-green--500)}
 .section-header_text.is-wide{max-width:none}
+/* Left-aligned text fills its lines instead of balancing them */
+.section-header_text.is-left{text-wrap:pretty /* custom property */}
 @media (max-width:991px){
   .section-header_component{margin-bottom:44px}
   .section-header_component.is-compact{margin-bottom:40px}
   .section-header_component.is-flush{margin-bottom:0}
 }
 
-/* CTA banner: solid night, copy on the left, button on the right */
-.cta-banner_component{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px 48px; margin-top:16px; padding:32px 40px; border-radius:var(--radius--medium); background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
+/* CTA banner: night, copy on the left, button on the right. A dot field (the mark's three bands drawn as halftone dots)
+   sits behind the button and fades out before the copy; from Tablet down it moves to the bottom-right corner */
+.cta-banner_component{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px 48px; margin-top:16px; padding:32px 40px; border-radius:var(--radius--medium); background-color:var(--color-dark--night); background-image:url(../img/patterns/cta-dots.svg); background-position:right center; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
 .cta-banner_heading{margin:0 0 6px; color:var(--color-on-dark--primary)}
 .cta-banner_text{max-width:72ch; margin:0; color:var(--color-gray--200)}
 /* Variant: solid light blue (Team) */
-.cta-banner_component.is-light{background-color:var(--color-blue--100); color:var(--color-text--primary)}
+.cta-banner_component.is-light{background-color:var(--color-blue--100); background-image:none; color:var(--color-text--primary)}
 .cta-banner_heading.is-light{color:var(--color-text--title)}
 .cta-banner_text.is-light{color:var(--color-text--secondary)}
 /* Same width as the last row of the team grid (three of four cards: 75% minus the 4px a gap leaves over).
    No wrapping, so the button stays on the right and the text takes the space left */
 .cta-banner_component.is-team-row{flex-wrap:nowrap; max-width:calc(75% - 4px); margin-left:auto; margin-right:auto}
 @media (max-width:991px){
+  .cta-banner_component{background-image:url(../img/patterns/cta-dots-mobile.svg); background-position:right bottom}
+  .cta-banner_component.is-light{background-image:none}
   .cta-banner_component.is-team-row{max-width:none}
 }
 @media (max-width:767px){
@@ -235,7 +243,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Hero
    -------------------------------------------------------------------------- */
-.section_hero{overflow:hidden; padding-top:88px; background-color:var(--color-dark--hero); background-image:url(../img/wave-pattern.avif); background-position:right center; background-size:cover; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
+/* Navy with a halftone of the mark's three bands (sampled from the logo) on the right; from Tablet down it moves to the bottom */
+.section_hero{overflow:hidden; padding-top:88px; background-color:var(--color-dark--navy); background-image:url(../img/patterns/hero-bands.svg); background-position:right center; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
 .hero_component{display:grid; grid-template-columns:1.15fr .85fr; align-items:center; gap:56px; padding-top:88px; padding-bottom:112px}
 
 /* Audience tabs (Webflow: Tabs element; .w--current = Current state) */
@@ -267,6 +276,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .hero_dashboard-note{margin-top:12px; color:var(--color-text--tertiary); font-size:.68rem; line-height:1; text-align:right; opacity:.6}
 .hero_chart-header{display:flex; justify-content:space-between; gap:12px; color:var(--color-text--tertiary); font-size:.8rem}
 @media (max-width:991px){
+  .section_hero{background-image:url(../img/patterns/hero-bands-mobile.svg); background-position:right bottom}
   .hero_component{grid-template-columns:1fr; padding-top:56px; padding-bottom:80px}
 }
 @media (max-width:767px){
@@ -280,13 +290,13 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    Proof strip
    -------------------------------------------------------------------------- */
 .section_proof{background-color:var(--color-dark--night); color:var(--color-on-dark--secondary)}
-/* Columns sized to their text: the first item, the longest, gets the most room so every
-   title and description fits in about two lines */
-.proof_list{display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,.9fr) minmax(0,1fr) minmax(0,1.35fr); gap:24px; margin:0; padding:26px 0; list-style:none}
-.proof_item{display:flex; align-items:flex-start; gap:14px}
-.proof_icon{display:grid; flex:none; place-items:center; width:40px; height:40px; border-radius:var(--radius--small); background-color:rgba(127,183,255,.1); color:var(--color-brand--sky)}
-.proof_title{color:var(--color-on-dark--primary); font-size:.95rem; font-weight:600; line-height:1.4}
-.proof_description{margin-top:4px; text-wrap:balance /* custom property */}
+/* Four equal columns; every title sits on two lines (short ones use a <br>).
+   Descriptions are hidden for now but kept in the markup for later use */
+.proof_list{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0; padding:20px 0; list-style:none}
+.proof_item{display:flex; align-items:center; gap:14px}
+.proof_icon{display:grid; flex:none; place-items:center; width:44px; height:44px; border-radius:var(--radius--small); background-color:rgba(127,183,255,.1); color:var(--color-brand--sky)}
+.proof_title{color:var(--color-on-dark--primary); font-size:1rem; font-weight:600; line-height:1.4; max-width:15em; text-wrap:balance /* custom property */}
+.proof_description{display:none; margin-top:4px; text-wrap:balance /* custom property */}
 @media (max-width:991px){
   .proof_list{grid-template-columns:1fr 1fr; gap:24px}
 }
@@ -312,13 +322,13 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .audiences_hub-line-vertical{display:none; position:absolute; top:0; bottom:0; left:50%; z-index:0; width:3px; background-color:var(--color-border--ring); transform:translateX(-1.5px)}
 .audiences_hub-label{position:relative; z-index:1; max-width:190px; padding:0 6px; background-color:var(--color-light--white); color:var(--color-text--tertiary); font-size:.76rem; line-height:1.3; text-wrap:balance /* custom property */}
 .audiences_hub-label.is-top{align-self:end; margin-bottom:16px}
-.audiences_hub-node{position:relative; z-index:1; display:grid; place-items:center; width:76px; height:76px; border:1px solid var(--color-border--primary); border-radius:50%; background-color:var(--color-light--white); box-shadow:0 14px 30px -16px rgba(12,20,51,.35)}
-/* Connector between the two cards; transparent around the node (node radius 38px + ring 8px) */
-.audiences_hub-line-horizontal{position:absolute; top:50%; left:-74px; z-index:-1; width:224px; height:3px; background-image:linear-gradient(90deg,var(--color-border--ring) 0%,var(--color-border--ring) 29.4643%,transparent 29.4643%,transparent 70.5357%,var(--color-border--ring) 70.5357%); transform:translateY(-1.5px)}
-.audiences_hub-ring{position:absolute; top:-8px; bottom:-8px; left:-8px; right:-8px; border-radius:50%}
+/* Same ring effect as the Claims icon in brand blue: seven stacked box-shadow spreads, 8px apart, fading out. z-index 2 keeps the rings above the labels' white backgrounds */
+.audiences_hub-node{position:relative; z-index:2; display:grid; place-items:center; width:76px; height:76px; border:1px solid rgba(15,117,231,.18); border-radius:50%; background-color:var(--color-light--white); box-shadow:0 0 0 8px rgba(15,117,231,.07),0 0 0 16px rgba(15,117,231,.055),0 0 0 24px rgba(15,117,231,.045),0 0 0 32px rgba(15,117,231,.035),0 0 0 40px rgba(15,117,231,.025),0 0 0 48px rgba(15,117,231,.015),0 0 0 56px rgba(15,117,231,.008)}
+/* Connector between the two cards; transparent across the node (76px) so it meets the node's edge */
+.audiences_hub-line-horizontal{position:absolute; top:50%; left:-74px; z-index:-1; width:224px; height:1px; background-image:linear-gradient(90deg,var(--color-border--ring) 0%,var(--color-border--ring) 33.0357%,transparent 33.0357%,transparent 66.9643%,var(--color-border--ring) 66.9643%); transform:translateY(-1.5px)}
 .audiences_hub-logo{display:block; width:auto; height:40px}
 .audiences_hub-below{display:flex; flex-direction:column; align-items:center; align-self:start; gap:6px; padding-top:16px}
-.audiences_hub-name{position:relative; z-index:1; padding:0 8px; background-color:var(--color-light--white); font-family:var(--font--heading); font-size:1rem; font-weight:700; line-height:normal}
+.audiences_hub-name{position:relative; z-index:1; padding:0 8px; background-color:var(--color-light--white); font-family:var(--font--heading); font-size:1rem; font-weight:600; line-height:normal}
 @media (max-width:991px){
   .audiences_component{grid-template-columns:1fr; gap:0}
   .audiences_hub{padding:22px 0}
@@ -333,31 +343,35 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    The Stonehaven way (portrait + quote)
    -------------------------------------------------------------------------- */
 .section_way{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-dark--night) 0%,var(--color-dark--navy) 100%); color:var(--color-on-dark--primary)}
-/* Centered section header, then the quote in a card: square portrait on the
-   left, quote and author on the right */
-.way_component{display:grid; grid-template-columns:250px minmax(0,1fr); align-items:center; gap:40px; max-width:900px; margin:0 auto; padding:32px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
-.way_media{display:flex; overflow:hidden; justify-content:center; align-items:flex-start; aspect-ratio:1/1; border-radius:var(--radius--small); background-color:var(--color-brand--tile)}
-/* Slightly wider than the frame and top-aligned, so the overflow crops the sides and the bottom */
-.way_image{display:block; flex:none; width:105%; height:auto}
-.way_content{display:flex; flex-direction:column; align-items:flex-start}
-.way_quote-icon{display:flex; margin-bottom:20px; color:var(--color-brand--blue)}
-.way_quote{margin:0}
-.way_quote-text{margin:0; color:var(--color-text--title); font-weight:500; text-wrap:pretty /* custom property */}
-.way_quote-footer{display:flex; flex-direction:column; gap:2px; align-self:stretch; margin-top:28px; padding-top:20px; border-top:1px solid var(--color-border--primary)}
-.way_quote-author{color:var(--color-text--title); font-family:var(--font--body); font-size:1rem; font-style:normal; font-weight:600; line-height:1.4}
-.way_quote-role{color:var(--color-text--tertiary); font-size:.88rem; line-height:1.4}
+/* No card: the portrait (4:5) on the left with the author over the photo (like the team cards),
+   and on the right the section header at the top and the quote at the bottom, both lined up
+   with the edges of the photo */
+.way_component{display:grid; grid-template-columns:320px minmax(0,1fr); gap:56px}
+/* z-index:0 makes the media a stacking context, so the photo and overlay (z-index:-1) sit behind the author */
+.way_media{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; aspect-ratio:4/5; border-radius:var(--radius--small); background-color:var(--color-dark--navy)}
+.way_image{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 20%}
+.way_media-overlay{position:absolute; inset:0; z-index:-1; background-image:linear-gradient(180deg,rgba(2,27,88,0) 40%,rgba(5,9,26,.55) 65%,rgb(5,9,26) 100%)}
+.way_author{padding:24px 28px}
+.way_author-name{color:var(--color-light--white)}
+.way_author-role{margin-top:4px; color:var(--color-brand--sky); font-size:.9rem; font-weight:600; line-height:1.4}
+.way_content{display:flex; flex-direction:column; justify-content:space-between; gap:40px}
+.way_quote{margin:0; padding:28px 32px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-color:rgba(5,9,26,.45)}
+.way_quote-icon{display:flex; margin-bottom:16px; color:var(--color-brand--sky)}
+.way_quote-text{margin:0; color:var(--color-on-dark--primary); font-size:1.25rem; line-height:1.6; text-wrap:pretty /* custom property */}
 @media (max-width:991px){
-  .way_component{grid-template-columns:200px minmax(0,1fr); gap:32px; padding:32px}
+  .way_component{grid-template-columns:280px minmax(0,1fr); gap:40px}
+  .way_content{gap:32px}
 }
 @media (max-width:767px){
-  .way_component{grid-template-columns:1fr; gap:24px; padding:24px}
-  .way_media{aspect-ratio:4/3}
+  .way_component{grid-template-columns:1fr; gap:32px}
+  .way_quote{padding:24px}
+  .way_quote-text{font-size:1.125rem}
 }
 
 /* --------------------------------------------------------------------------
    Programs (MGAs)
    -------------------------------------------------------------------------- */
-.section_programs{border-top:1px solid var(--color-brand--wash-line); background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%)}
+.section_programs{position:relative; overflow:hidden; border-top:1px solid var(--color-brand--wash-line); background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%)}
 
 /* Pillars (left) + technology platform ring (right) */
 .programs_benefits{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:48px; padding:20px 40px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
@@ -375,7 +389,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .programs_orbit-logo{display:flex; margin-bottom:6px; height:65px}
 /* "Ledgebrook" sits on its own line inside the ring; inline on mobile */
 .programs_orbit-title-line{display:block}
-.programs_orbit-title{color:var(--color-text--title); font-family:var(--font--heading); font-size:1.125rem; font-weight:700; line-height:1.25; letter-spacing:var(--tracking--heading); white-space:nowrap}
+.programs_orbit-title{color:var(--color-text--title); font-family:var(--font--heading); font-size:1.125rem; font-weight:600; line-height:1.25; letter-spacing:var(--tracking--heading); white-space:nowrap}
 /* Text version of the steps: visually hidden (screen readers), a numbered list on mobile */
 .programs_orbit-steps{position:absolute; overflow:hidden; width:1px; height:1px; margin:0; padding:0; clip:rect(0 0 0 0) /* custom property */; white-space:nowrap}
 .programs_orbit-step{display:flex; align-items:center; gap:10px}
@@ -428,7 +442,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .reinsurers_facts{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
 .reinsurers_fact{display:grid; grid-template-columns:20px minmax(0,1fr); align-items:start; column-gap:14px}
 .reinsurers_fact-icon{display:flex; padding-top:1px; color:var(--color-green--100)}
-.reinsurers_fact-label{margin-bottom:6px; color:var(--color-green--100); font-family:var(--font--heading); font-size:.85rem; font-weight:700; line-height:normal}
+.reinsurers_fact-label{margin-bottom:6px; color:var(--color-green--100); font-family:var(--font--heading); font-size:.85rem; font-weight:600; line-height:normal}
 .reinsurers_fact-value{color:var(--color-light--white); font-family:var(--font--heading); font-size:1.05rem; font-weight:600; line-height:1.6rem}
 .reinsurers_fact-note{margin-top:4px; color:var(--color-gray--400)}
 @media (max-width:991px){
@@ -443,12 +457,32 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Claims
    -------------------------------------------------------------------------- */
-/* Contained card instead of a full-width band: icon on top, statement below */
-/* Dark green card (Reinsurers theme) holding a standard section intro: a soft green glow at the top
-   over a green-600 to green-700 gradient, subtle border */
-.claims_component{max-width:900px; margin:0 auto; padding:48px 56px; border:1px solid rgba(193,255,213,.1); border-radius:var(--radius--medium); background-color:var(--color-green--700); background-image:radial-gradient(70% 100% at 50% 0%,rgba(0,213,123,.16) 0%,rgba(0,213,123,0) 100%),linear-gradient(180deg,var(--color-green--600) 0%,var(--color-green--700) 100%)}
+/* Black full-width band. The icon tile replaces the eyebrow; its rings are seven stacked
+   box-shadow spreads (18px apart, fading out), which follow the tile's radius */
+.section_claims{position:relative; overflow:hidden; background-color:#000; color:var(--color-light--white)}
+/* Icon on the left, left-aligned header on the right; the pair is centered in the container */
+.claims_component{display:flex; justify-content:center; align-items:center; gap:80px}
+.claims_content{max-width:560px}
+.claims_icon{display:grid; place-items:center; width:80px; height:80px; flex:none; border:1px solid rgba(193,255,213,.12); border-radius:50px; background-image:linear-gradient(180deg,#0a1a12 0%,#030a06 100%); color:var(--color-green--300); box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 18px rgba(0,213,123,.045),0 0 0 36px rgba(0,213,123,.03),0 0 0 54px rgba(0,213,123,.025),0 0 0 72px rgba(0,213,123,.02),0 0 0 90px rgba(0,213,123,.015),0 0 0 108px rgba(0,213,123,.01),0 0 0 126px rgba(0,213,123,.005)}
+@media (max-width:991px){
+  .claims_component{gap:56px}
+}
 @media (max-width:767px){
-  .claims_component{padding:32px 24px}
+  .claims_component{flex-direction:column; align-items:flex-start; gap:40px}
+}
+/* Light variant (is-light on section, component and icon; current): mint band, icon on the left, and concentric shield outlines
+   in dots, vertically centered; the shield's center (440px into the 880px asset) sits on the right edge, so half shows.
+   Shield sampled from the logo itself. Without the combo classes the black version above returns */
+.section_claims.is-light{background-color:var(--color-green--50); background-image:url(../img/patterns/claims-shield-outline.svg); background-position:calc(100% + 440px) center /* custom property */; background-repeat:no-repeat; color:var(--color-text--primary)}
+.claims_component.is-light{justify-content:flex-start; gap:48px}
+.claims_icon.is-light{width:64px; height:64px; border-color:var(--color-green--line); background-color:var(--color-light--white); background-image:none; color:var(--color-green--400); box-shadow:0 0 0 8px rgba(0,128,72,.05),0 0 0 16px rgba(0,128,72,.03)}
+@media (max-width:991px){
+  .section_claims.is-light{background-image:url(../img/patterns/claims-shield-outline-mobile.svg); background-position:right top}
+  .claims_component.is-light{flex-direction:column; align-items:flex-start; gap:32px}
+}
+/* From 1440 up the shield stays where a 1440 frame's right edge would be, so wide screens show its full width */
+@media (min-width:1440px){
+  .section_claims.is-light{background-position:calc(50% + 720px) center /* custom property */}
 }
 .claims_link{color:var(--color-green--400); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; transition:color .2s}
 .claims_link:hover{color:var(--color-green--600)}
@@ -461,7 +495,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .platform_portal{overflow:hidden; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
 .platform_portal-header{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:16px 24px; border-bottom:1px solid var(--color-border--primary)}
 .platform_portal-note{margin-left:auto; color:var(--color-text--tertiary); font-size:.68rem; line-height:1; opacity:.6}
-.platform_portal-title{font-family:var(--font--heading); font-size:1.05rem; font-weight:700}
+.platform_portal-title{font-family:var(--font--heading); font-size:1.05rem; font-weight:600}
 .platform_portal-body{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .platform_portal-column{display:flex; flex-direction:column; padding:24px; border-right:1px solid var(--color-border--primary)}
 .platform_portal-column.is-last{border-right:0}
@@ -519,22 +553,50 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    About (Ledgebrook family)
    -------------------------------------------------------------------------- */
-.section_about{position:relative; overflow:hidden; background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
+/* About and Team share one section and the Stonehaven way gradient, so they read as one block;
+   each keeps its own section header */
+.section_about{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-dark--night) 0%,var(--color-dark--navy) 50%); color:var(--color-on-dark--primary)}
 .about_family{max-width:1100px; margin-left:auto; margin-right:auto}
 .about_family-list{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:0; padding:0; list-style:none}
 .about_family-item{display:flex}
-/* Linked cards (Webflow: Link Block); the Stonehaven card is not a link */
-.about_family-card{display:grid; flex:1; grid-template-columns:auto minmax(0,1fr); align-items:center; align-content:start; gap:14px 12px; padding:22px 24px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-color:var(--color-dark--navy); text-decoration:none; transition:border-color .2s,background-color .2s}
+/* Linked cards (Webflow: Link Block); the Stonehaven card is not a link.
+   Logo and name on one row, the role below, and a footer with the URL pinned to the bottom
+   (margin-top:auto), so the cards line up however many lines the role takes */
+.about_family-card{display:flex; flex:1; flex-direction:column; padding:28px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-color:var(--color-dark--navy); text-decoration:none; transition:border-color .2s,background-color .2s}
 .about_family-card:hover{border-color:rgba(127,183,255,.4); background-color:var(--color-dark--navy-hover)}
 .about_family-card.is-current,.about_family-card.is-current:hover{border-color:rgba(127,183,255,.6); background-color:var(--color-dark--royal)}
+.about_family-header{display:flex; align-items:center; gap:12px}
 .about_family-logo{display:flex; align-items:center; height:28px}
 .about_family-logo-image{display:block; width:auto; height:28px; filter:brightness(0) invert(1)}
-.about_family-name{color:var(--color-on-dark--primary); font-family:var(--font--heading); font-size:1.08rem; font-weight:600; line-height:normal}
-.about_family-role{grid-column:1 / -1; color:var(--color-on-dark--secondary)}
+.about_family-name{color:var(--color-on-dark--primary); font-family:var(--font--heading); font-size:1.2rem; font-weight:600; line-height:normal}
+.about_family-role{margin-top:12px; margin-bottom:24px; color:var(--color-on-dark--secondary); text-wrap:pretty /* custom property */}
 .about_family-role.is-current{color:rgba(238,241,252,.85)}
+.about_family-footer{display:flex; justify-content:space-between; align-items:center; gap:12px; margin-top:auto; padding-top:16px; border-top:1px solid var(--color-dark--line); color:var(--color-brand--sky); font-size:.85rem; font-weight:600; line-height:1.4}
+.about_family-footer.is-current{border-top-color:rgba(255,255,255,.2); color:var(--color-light--white)}
+.about_family-icon{display:flex; flex:none}
 .about_note{max-width:none; margin:40px auto 0; color:var(--color-on-dark--secondary); text-align:center}
+/* Stonehaven way, moved into About: a divider line separates it from the family cards; eyebrow, title and
+   text on the left, and the quote (mark, quote, "Name, Role") in a gradient card on the right; stacks from Tablet down */
+.about_way{display:grid; grid-template-columns:minmax(0,4fr) minmax(0,7fr); align-items:center; gap:32px 48px; margin-top:80px; padding-top:80px; border-top:1px solid var(--color-dark--line)}
+.about_way-heading{margin:0; color:var(--color-on-dark--primary)}
+.about_way-text{margin:20px 0 0; color:var(--color-on-dark--secondary); text-wrap:pretty /* custom property */}
+.about_quote{display:flex; flex-direction:column; gap:16px; margin:0; padding:32px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-image:linear-gradient(135deg,rgba(2,27,88,.85) 0%,rgba(5,9,26,.55) 100%)}
+.about_quote-icon{display:flex; color:var(--color-brand--sky)}
+.about_quote-body{margin:0}
+.about_quote-text{margin:0; color:var(--color-on-dark--primary); font-size:1.25rem; line-height:1.6; text-wrap:pretty /* custom property */}
+.about_quote-author{color:var(--color-on-dark--secondary); line-height:1.4}
+/* Team block inside the About section */
+.about_team{margin-top:144px}
 @media (max-width:991px){
   .about_family-list{grid-template-columns:1fr}
+  .about_way{grid-template-columns:1fr; margin-top:64px; padding-top:64px}
+  .about_team{margin-top:112px}
+}
+@media (max-width:767px){
+  .about_team{margin-top:96px}
+  .about_way{margin-top:56px; padding-top:56px}
+  .about_quote{padding:24px}
+  .about_quote-text{font-size:1.125rem}
 }
 
 /* --------------------------------------------------------------------------
@@ -544,9 +606,9 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* Rows of four cards, all the same width; an incomplete last row is centered
    (4, 4 and 3 on desktop, rows of three on Tablet, pairs on Mobile).
    The photo fills the card; the overlay darkens the bottom so the text stays legible.
-   A card without a photo keeps the navy gradient. z-index:0 makes the card a stacking
+   A card without a photo shows a royal-to-navy gradient, so it stands out on the dark section. z-index:0 makes the card a stacking
    context, so the photo and overlay (z-index:-1) sit behind the content. */
-.team_card{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; width:calc((100% - 48px) / 4); overflow:hidden; min-height:380px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--navy) 0%,var(--color-dark--night) 100%); color:var(--color-on-dark--primary)}
+.team_card{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; width:calc((100% - 48px) / 4); overflow:hidden; min-height:380px; border-radius:var(--radius--medium); background-image:linear-gradient(180deg,var(--color-dark--royal) 0%,var(--color-dark--navy) 100%); color:var(--color-on-dark--primary)}
 .team_card-image{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 20%; transition:transform .6s cubic-bezier(.22,.61,.36,1)}
 /* Progressive blur behind the text: three stacked layers, each blurring more and starting lower */
 .team_card-blur{position:absolute; left:0; right:0; bottom:0; z-index:-1; height:38%; pointer-events:none}
@@ -562,7 +624,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* Bio modal (dialog element, opened by the card's "Read bio" button) */
 .team_modal{width:calc(100% - 48px); max-width:920px; max-height:none; margin:auto; padding:0; overflow:hidden; border:0; border-radius:var(--radius--medium); background-color:var(--color-light--white); color:var(--color-text--primary); box-shadow:0 24px 64px rgba(5,9,26,.35)}
 /* The content scrolls inside the dialog; the close button is positioned against the dialog, so it stays in place */
-.team_modal-content{display:grid; grid-template-columns:260px minmax(0,1fr); gap:40px; max-height:min(640px, calc(100vh - 48px)); overflow:auto; padding:40px}
+.team_modal-content{display:grid; grid-template-columns:260px minmax(0,1fr); gap:40px; max-height:min(500px, calc(100vh - 48px)); overflow:auto; padding:40px}
 .team_modal-media{position:sticky; top:8px; display:flex; flex-direction:column; align-items:flex-start; align-self:start; gap:16px}
 .team_modal-image{display:block; width:100%; height:auto; aspect-ratio:3/4; object-fit:cover; border-radius:var(--radius--small); background-color:var(--color-light--soft)}
 .team_modal-linkedin{display:inline-flex; align-items:center; gap:8px; color:var(--color-brand--blue); font-size:.72rem; font-weight:600; letter-spacing:.06em; line-height:1.4; text-transform:uppercase; text-decoration:none; transition:color .2s}
@@ -586,7 +648,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
   .team_card-content{padding:16px}
   .team_card-button{margin-top:12px}
   .team_modal{width:calc(100% - 24px)}
-  .team_modal-content{grid-template-columns:1fr; gap:24px; max-height:min(640px, calc(100vh - 24px)); padding:24px}
+  .team_modal-content{grid-template-columns:1fr; gap:24px; max-height:min(500px, calc(100vh - 24px)); padding:24px}
   .team_modal-media{position:static; flex-direction:row; align-items:flex-end}
   .team_modal-image{width:112px}
   .team_modal-body{padding-right:0}
@@ -596,7 +658,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Insights (press + industry insights)
    -------------------------------------------------------------------------- */
-.section_insights{position:relative; overflow:hidden; background-color:var(--color-dark--night); color:var(--color-on-dark--primary)}
+/* Light, so it doesn't butt against the dark About section above; the wash fades in at the bottom */
+.section_insights{position:relative; overflow:hidden; background-image:linear-gradient(0deg,var(--color-brand--wash-top) 0%,var(--color-light--white) 20%); color:var(--color-text--primary)}
 .insights_component{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch; gap:16px}
 .insights_card{display:flex; flex-direction:column; padding:28px 32px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white); color:var(--color-text--primary)}
 .insights_card.is-tint{border-color:var(--color-brand--tint-line); background-color:var(--color-brand--tint)}
@@ -654,7 +717,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .form_message-success{padding:0; background-color:transparent; text-align:center}
 .form_success-content{display:flex; flex-direction:column; justify-content:center; align-items:center; min-height:428px}
 .form_success-icon{display:grid; place-items:center; width:64px; height:64px; border-radius:50%; background-color:var(--color-brand--tint-line); box-shadow:0 0 0 8px rgba(15,117,231,.06); color:var(--color-brand--blue)}
-.form_success-heading{margin:24px 0 8px; color:var(--color-text--title); font-family:var(--font--heading); font-size:2rem; font-weight:700; line-height:1.1; letter-spacing:var(--tracking--heading)}
+.form_success-heading{margin:24px 0 8px; color:var(--color-text--title); font-family:var(--font--heading); font-size:2rem; font-weight:600; line-height:1.1; letter-spacing:var(--tracking--heading)}
 .form_success-text{max-width:34ch; margin:0; color:var(--color-text--secondary)}
 .form_message-error{margin-top:16px; padding:8px 12px; border-radius:var(--radius--small); background-color:rgba(217,45,32,.08); color:#B42318; font-size:.75rem; text-align:center}
 @media (max-width:991px){
@@ -673,7 +736,17 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .footer_top{display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:32px}
 .footer_brand{display:flex; align-items:center; gap:12px; color:var(--color-on-dark--primary)}
 .footer_logo{display:block; width:auto; height:32px}
-.footer_brand-name{font-family:var(--font--heading); font-size:1.25rem; font-weight:700; line-height:normal}
+/* Closing wordmark: an image of "Stonehaven" in halftone dots (Public Sans, sampled from the rendered type), as wide as
+   the container plus the .9% the letterforms sit in, cut in half by the bottom of the page */
+.footer_wordmark{margin-top:56px; pointer-events:none; user-select:none}
+.footer_wordmark-image{display:block; width:100.9%; max-width:none; height:auto; margin-left:-.9%}
+/* Coarser grid for Mobile Landscape down, where the desktop dots would shrink to ~2px */
+.footer_wordmark-image.is-mobile{display:none}
+@media (max-width:767px){
+  .footer_wordmark-image{display:none}
+  .footer_wordmark-image.is-mobile{display:block}
+}
+.footer_brand-name{font-family:var(--font--heading); font-size:1.25rem; font-weight:600; line-height:normal}
 .footer_description{max-width:34ch; margin-top:14px; text-wrap:pretty /* custom property */}
 .footer_heading{margin-bottom:12px; color:var(--color-on-dark--primary)}
 /* Policyholders + Ledgebrook group share a column; side by side on mobile */

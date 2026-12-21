@@ -17,6 +17,11 @@ A guide to building this site in Webflow (by hand or with the Webflow MCP) from 
 ## Conventions (Client-First)
 
 - **Section structure:** `section_[name]` › `padding-global` › `container-large` › `padding-section-large` (or `-medium`) › content.
+  - Stonehaven way lives inside About, after `about_note`: `about_way` (grid 4fr / 7fr, 48px gap; one column from Tablet; a 1px `dark--line` top border with margin and padding 80 / 64 / 56 acts as the divider) holds `about_way-intro` (`section-header_eyebrow is-alternate`, `about_way-heading` h3, `about_way-text`) and the `about_quote` card (135° navy→night gradient at partial opacity, `dark--line` border; Figure: `about_quote-icon`, Blockquote `about_quote-body` › `about_quote-text`, Figcaption `about_quote-author` with "Name, Role").
+  - Hero: `section_hero` is `color-dark/navy` with `patterns/hero-bands.svg` (right center, no repeat), a halftone of the mark's three bands sampled from the logo. From Tablet down it swaps to `patterns/hero-bands-mobile.svg` (right bottom), which fades out upward so the dots stay below the copy, around the dashboard. `wave-pattern.avif` is no longer used.
+  - Footer wordmark: `footer_wordmark` holds an Image, `footer_wordmark-image` (`patterns/footer-wordmark.svg`, "Stonehaven" in halftone dots sampled from the rendered Public Sans type), 100.9% wide with a −.9% left margin so the letters line up with the container; the image is the top 62% of the word, so the page bottom cuts it. A second Image with `is-mobile` (`footer-wordmark-mobile.svg`, coarser grid) replaces it from Mobile Landscape down.
+  - Claims: `section_claims` is a black band (`#000`, `padding-section-medium`). `claims_component` is a centered row (column on Mobile): the round `claims_icon` (Code Embed with the shield icon; its rings are box-shadow spreads) and `claims_content` (max 560px) with a `section-header_component is-flush is-left` without eyebrow. `is-left` aligns the header left and tightens its gap to 12px; on the text it swaps `balance` for `pretty`, so lines fill the width. The icon glow (`drop-shadow` filter) is in `custom.css`. Current look: the light variant, `is-light` on `section_claims`, `claims_component` and `claims_icon` (mint `green-50` band with `patterns/claims-shield-outline.svg`, six concentric shield outlines in dots, the whole asset (880×1040, shield centered). Position `calc(100% + 440px) center` puts the shield's center on the section's right edge (half shows); from 1440 up `calc(50% + 720px) center` pins it to a 1440 frame, so wide screens show the full width. Both `calc()` values are custom properties; `claims-shield-outline-mobile.svg` top-right from Tablet down. The earlier `claims-bands*.svg` stay in the folder as an alternative; component left-aligned, stacked from Tablet down; white 64px icon with two green rings). The heading drops `is-green` and the text uses `is-green-dark`. Removing the combo classes (and restoring `is-green` on heading and text) brings back the black version.
+  - About and Team share `section_about` (Stonehaven way gradient). Team sits in `about_team` (`id="team"`, top margin 144 / 112 / 96px) after `about_family`, with its own `section-header_component is-alternate`.
 - **Custom classes:** `[component]_[element]`, for example `hero_dashboard-row` or `platform_signal-label`.
 - **Variants:** combo classes prefixed with `is-`, for example `button is-secondary`, `tag is-primary` or `insights_card is-tint`.
 - **Global classes** (no underscore): `button`, `tag`, `icon-tile`, `arrow-link_component`, `section-header_component`, `cta-banner_component`.
@@ -58,9 +63,9 @@ In `webflow.css`, sections "Tags" and "Typography scale": `body`, `a`, `h1`–`h
 
 | Level | Size | Weight | Line height | Font |
 |---|---|---|---|---|
-| h1 / `heading-style-h1` | clamp(2.5rem, 4vw, 3.375rem) | 700 | 1.12 | Public Sans |
-| h2 / `heading-style-h2` | clamp(2.125rem, 3.25vw, 2.75rem) | 700 | 1.08 | Public Sans |
-| h3 / `heading-style-h3` | clamp(1.75rem, 2.6vw, 2.2rem) | 700 | 1.2 | Public Sans |
+| h1 / `heading-style-h1` | clamp(2.5rem, 4vw, 3.375rem) | 600 | 1.12 | Public Sans |
+| h2 / `heading-style-h2` | clamp(2.125rem, 3.25vw, 2.75rem) | 600 | 1.08 | Public Sans |
+| h3 / `heading-style-h3` | clamp(1.75rem, 2.6vw, 2.2rem) | 600 | 1.2 | Public Sans |
 | h4 / `heading-style-h4` | clamp(1.5rem, 2.05vw, 1.75rem) | 600 | 1.3 | Public Sans |
 | h5 / `heading-style-h5` | clamp(1.25rem, 1.6vw, 1.375rem) | 600 | 1.3 | Public Sans |
 | h6 / `heading-style-h6` | .9rem | 600 | 1.2 | Inter |
@@ -87,8 +92,8 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 
 | Size | `stroke-width` | Where |
 |---|---|---|
-| 32px | 1.5 | Quote mark (`way_quote-icon`) |
-| 22–24px | 1.75 | Content icons (`icon-tile`, `proof_icon`) |
+| 32px | 1.5 | Claims icon (`claims_icon`) |
+| 22–24px | 1.75 | Content icons (`icon-tile`, `proof_icon`, `way_quote-icon`) |
 | 18px | 2 | Hero dashboard |
 | 16px | 2.25 | `arrow-link` arrow |
 | 14px | 2.5 | Platform signals |
@@ -103,7 +108,7 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 | Header | **Navbar** | `navbar_component` (Navbar) › `navbar_container` › `navbar_logo-link` (Brand), `navbar_menu` (Nav Menu) with `navbar_link` (Nav Links), `navbar_divider`, `navbar_login`, `navbar_button`, and `navbar_menu-button` (Menu Button) with two Lucide icons, `navbar_menu-icon` (menu) and `navbar_menu-icon is-close` (x), replacing Webflow's default icon. Collapses on Tablet. |
 | MGAs / Reinsurers switch | **Tabs** | `hero_tabs` (Tabs) › `hero_tabs-menu` (Tabs Menu) with `hero_tab-link` (Tab Links), `hero_tabs-content` (Tabs Content) with two `hero_tab-pane`. The active tab is styled in the Current state (`.w--current`). |
 | Form | **Form Block** | Sits in `contact_form-wrapper`, a light card on the right of `contact_component` (a 900px dark container with 32px padding and gap, and `contact_content` on the left; they stack from Tablet down). The submit button is `button is-blue`, the variant for light surfaces. `form_component` (Form Block) › `form_form` (Form), `form_message-success` (Success Message), `form_message-error` (Error Message). Fields: `form_input`, `form_input is-select` and `form_input is-text-area`. Two columns (First name | Last name, Work email | Inquiry type) and the message full width (`form_field-wrapper is-full`); one column on Mobile. |
-| About cards with a link | **Link Block** | `about_family-card`. The Stonehaven card is a Div, not a link. |
+| About cards with a link | **Link Block** | `about_family-card` › `about_family-header` (`about_family-logo` + `about_family-name`), `about_family-role`, `about_family-footer` (`about_family-url` + `about_family-icon`, the ↗ arrow). The Stonehaven card is a Div, not a link: its footer shows the URL without the icon and takes `is-current`, like its card and role. |
 | Lists | **List / List Item** | `proof_list`, `about_family-list`, `insights_*-list`, `footer_link-list`, `programs_orbit-steps` |
 | Team grid | **List / List Item** | `team_list` is a wrapping flex row centered horizontally, and every `team_card` is a quarter of the width minus the gaps (a third on Tablet, half on Mobile): 4, 4 and 3 cards, with the last row centered. Each card with a photo has `team_card-blur` (three `team_card-blur-layer` Divs, `is-2` and `is-3` blur more) between the photo and `team_card-overlay`: a progressive blur behind the text. |
 | Icons, Platform and hero charts, Ledgebrook logos | **Code Embed** | The class goes on the embed (for example `proof_icon` or `platform_chart-plot`) and the `<svg>` goes inside. |
@@ -113,7 +118,7 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 ## Recommended components
 
 - **Navbar** and **Footer.**
-- **CTA banner** (`cta-banner_component`). Used three times, with props for title, text, button text, button link, `id` and `data-topic`. Two versions: the base, solid `color-dark/night` with `button is-purple` (Programs and Platform), and `is-light`, solid blue-100 with dark text and `button is-blue` (Team); its heading and text take the same `is-light` combo. On Team it also takes `is-team-row`, which narrows it to the width of the last row of cards (three of four) on Desktop; full width from Tablet down.
+- **CTA banner** (`cta-banner_component`). Used three times, with props for title, text, button text, button link, `id` and `data-topic`. Versions: the base, `color-dark/night` with `button is-purple` (Programs, Platform and Careers inside About) and a background image: `patterns/cta-dots.svg` (right center, no repeat) on Desktop, swapped for `patterns/cta-dots-mobile.svg` (right bottom) from Tablet down. The dots are a halftone sampled from the mark's own three bands (never redrawn curves) behind the button and fade out before the copy; and `is-light`, solid blue-100 with dark text (no background image; its heading and text take the same `is-light` combo; currently unused). Careers also takes `is-team-row`, which narrows it to the width of the last row of cards (three of four) on Desktop; full width from Tablet down.
 - **Section header** (`section-header_component`). Props: eyebrow, title and text. The `is-alternate` variant is for dark blue sections and `is-green` for the green theme (Reinsurers: green eyebrow, pure white heading, no blue tint). `is-compact` / `is-flush` control the bottom margin. In the green theme, card titles, fact values and `button is-green` (white fill, dark green text) also use pure white instead of `color-on-dark/primary`.
 
 ## Interactions to build
@@ -133,9 +138,11 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
   - Focus outline and smooth scrolling.
   - Menu button: swaps the menu icon for the close icon while the menu is open (`.w--open`).
   - Arrow link hover: underline and icon nudge, also when hovering the card.
-  - Who we work with ring (conic gradient with a mask).
+  - Ring pulse on `audiences_hub-node` and `claims_icon` (keyframes that animate the box-shadow rings; off with reduced motion); `claims_icon is-light` has its own two-ring pulse and no glow).
+  - Audiences cards gradient border (`is-blue` from the top-left, `is-green` from the top-right): a transparent border plus two background layers clipped to padding box and border box.
+  - Top light ("lamp") on Programs (blue) and Reinsurers (green): `::before` wash and `::after` lit bar; each section's `padding-global` sits above them (`z-index:1`).
   - Success message fade-in.
-  - Platform ring and the footer "Stonehaven" wordmark.
+  - Platform ring.
   - Press items: cover zoom and blue title on hover of `insights_press-card`.
   - Team cards: the `team_card-button` covers the whole card (`::after`), photo zoom and arrow-link hover on card hover.
   - Team bio modal: backdrop, fade-in, no page scroll while open, and no margin under the last bio paragraph.
@@ -157,10 +164,10 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
     - `data-animate-delay="150"` adds a delay in ms.
     - Charts (inside the Code Embeds): `data-draw` on a line reveals it from left to right, `data-draw="fade"` fades a fill or a secondary line in after it. Used on the hero chart and both Platform charts.
   - Platform chart series: `data-series="actual"` / `data-series="plan"` on each `platform_legend-item` and on its matching `<path>`.
-    - In use: every `section-header_component`, the hero (`hero_tabs-menu`, `hero_heading`, `hero_tabs-content`, `hero_dashboard`), `proof_list`, `audiences_component`, `way_component`, `programs_pillar-list`, `programs_orbit`, every `cta-banner_component`, `reinsurers_cards`, `reinsurers_facts`, `platform_portal`, `about_family-list`, `about_note`, `team_list`, `insights_component` and `contact_component` (one block, so the form enters with its intro).
+    - In use: every `section-header_component`, the hero (`hero_tabs-menu`, `hero_heading`, `hero_tabs-content`, `hero_dashboard`), `proof_list`, `audiences_component`, `programs_pillar-list`, `programs_orbit`, every `cta-banner_component`, `reinsurers_cards`, `reinsurers_facts`, `platform_portal`, `about_family-list`, `about_note`, `about_way`, `team_list`, `insights_component` and `contact_component` (one block, so the form enters with its intro).
   - `data-topic` on the buttons that preselect the inquiry type.
   - `data-modal-open="bio-<slug>"` and `aria-haspopup="dialog"` on each `team_card-button`, the matching `id` and `aria-labelledby` on its `team_modal`, and `data-modal-close` plus `autofocus` on `team_modal-close`.
-  - Anchor ids: `#programs`, `#reinsurers`, `#platform`, `#about`, `#team`, `#insights`, `#contact`, `#contact-sec`, `#portal`, `#careers`, `#press`, `#industry-insights`, `#stonehaven-way` and `#claims-philosophy`.
+  - Anchor ids: `#programs`, `#reinsurers`, `#platform`, `#about`, `#team`, `#insights`, `#contact`, `#contact-sec`, `#portal`, `#careers`, `#press`, `#industry-insights` and `#claims-philosophy`.
   - The `aria-*` and `role` attributes in the HTML.
 
 ## Properties without a Style panel control

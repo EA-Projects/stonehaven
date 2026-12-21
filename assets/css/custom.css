@@ -100,6 +100,41 @@ a.arrow-link_component:focus-visible .arrow-link_icon,
 .insights_press-card:focus-visible .insights_press-title{color:var(--color-brand--blue)}
 @media (prefers-reduced-motion: reduce){ .insights_press-image{transition:none} .insights_press-card:hover .insights_press-image{transform:none} }
 
+/* Claims icon: green glow on the icon itself (Webflow has no drop-shadow filter control) */
+.claims_icon svg{filter:drop-shadow(0 0 10px rgba(0,213,123,.7))}
+
+/* Ring pulse: the stacked box-shadow rings of the Audiences hub node and the Claims icon breathe
+   very slightly (a touch wider and brighter at the peak). Base values match webflow.css */
+@keyframes hub-ring-pulse{0%,100%{box-shadow:0 0 0 8px rgba(15,117,231,0.07),0 0 0 16px rgba(15,117,231,0.055),0 0 0 24px rgba(15,117,231,0.045),0 0 0 32px rgba(15,117,231,0.035),0 0 0 40px rgba(15,117,231,0.025),0 0 0 48px rgba(15,117,231,0.015),0 0 0 56px rgba(15,117,231,0.008)}50%{box-shadow:0 0 0 10px rgba(15,117,231,0.09),0 0 0 18px rgba(15,117,231,0.07),0 0 0 26px rgba(15,117,231,0.058),0 0 0 34px rgba(15,117,231,0.045),0 0 0 42px rgba(15,117,231,0.032),0 0 0 50px rgba(15,117,231,0.02),0 0 0 58px rgba(15,117,231,0.011)}}
+@keyframes claims-ring-pulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 18px rgba(0,213,123,0.045),0 0 0 36px rgba(0,213,123,0.03),0 0 0 54px rgba(0,213,123,0.025),0 0 0 72px rgba(0,213,123,0.02),0 0 0 90px rgba(0,213,123,0.015),0 0 0 108px rgba(0,213,123,0.01),0 0 0 126px rgba(0,213,123,0.005)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 21px rgba(0,213,123,0.06),0 0 0 39px rgba(0,213,123,0.04),0 0 0 57px rgba(0,213,123,0.033),0 0 0 75px rgba(0,213,123,0.026),0 0 0 93px rgba(0,213,123,0.02),0 0 0 111px rgba(0,213,123,0.013),0 0 0 129px rgba(0,213,123,0.007)}}
+.audiences_hub-node{animation:hub-ring-pulse 4s ease-in-out infinite}
+.claims_icon{animation:claims-ring-pulse 4s ease-in-out infinite}
+/* Light Claims icon: no glow, smaller icon, and its own two-ring pulse */
+.claims_icon.is-light svg{width:28px; height:28px; filter:none}
+@keyframes claims-ring-pulse-light{0%,100%{box-shadow:0 0 0 8px rgba(0,128,72,.05),0 0 0 16px rgba(0,128,72,.03)}50%{box-shadow:0 0 0 10px rgba(0,128,72,.065),0 0 0 19px rgba(0,128,72,.04)}}
+.claims_icon.is-light{animation-name:claims-ring-pulse-light}
+@media (prefers-reduced-motion: reduce){ .audiences_hub-node,.claims_icon{animation:none} }
+
+/* Audiences cards: gradient border lit from the outer top corner (Programs card top-left in blue,
+   Reinsurers card top-right in green), echoing the top light of the section each card links to.
+   Two background layers: the wash clipped to the padding box, the border gradient to the border box */
+.audiences_card.is-blue,.audiences_card.is-green{border-color:transparent; background-origin:padding-box,border-box; background-clip:padding-box,border-box}
+.audiences_card.is-blue{background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%),linear-gradient(135deg,var(--color-brand--blue) 0%,var(--color-brand--wash-line) 45%)}
+.audiences_card.is-blue:hover{background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%),linear-gradient(135deg,var(--color-brand--blue) 0%,var(--color-blue--200) 45%)}
+.audiences_card.is-green{background-image:linear-gradient(180deg,var(--color-green--75) 0%,var(--color-green--50) 100%),linear-gradient(225deg,var(--color-green--300) 0%,var(--color-green--line) 45%)}
+.audiences_card.is-green:hover{background-image:linear-gradient(180deg,var(--color-green--75) 0%,var(--color-green--50) 100%),linear-gradient(225deg,var(--color-green--300) 0%,var(--color-green--line-strong) 45%)}
+
+/* Section top light ("lamp"): a lit bar on the top edge and a wide, flat wash spilling down.
+   Green on Reinsurers, blue on Programs. Pseudo-elements, so custom code; content sits above them */
+.section_programs>.padding-global,.section_reinsurers>.padding-global{position:relative; z-index:1}
+.section_programs:before,.section_programs:after,.section_reinsurers:before,.section_reinsurers:after{content:""; position:absolute; left:50%; pointer-events:none; transform:translateX(-50%)}
+.section_programs:before,.section_reinsurers:before{top:-120px; width:1400px; max-width:100vw; height:560px}
+.section_programs:after,.section_reinsurers:after{top:0; width:1440px; max-width:80vw; height:1px}
+.section_reinsurers:before{background-image:radial-gradient(50% 50% at 50% 30%,rgba(0,213,123,.16) 0%,rgba(0,213,123,.05) 45%,rgba(0,213,123,0) 100%)}
+.section_reinsurers:after{background-image:linear-gradient(90deg,rgba(0,213,123,0) 0%,rgba(0,213,123,1) 50%,rgba(0,213,123,0) 100%)}
+.section_programs:before{background-image:radial-gradient(50% 50% at 50% 30%,rgba(43,143,255,.16) 0%,rgba(43,143,255,.05) 45%,rgba(43,143,255,0) 100%)}
+.section_programs:after{background-image:linear-gradient(90deg,rgba(15,117,231,0) 0%,rgba(15,117,231,.55) 50%,rgba(15,117,231,0) 100%)}
+
 /* Team bio modal (dialog): backdrop, fade-in, no page scroll while open */
 .team_modal::backdrop{background-color:rgba(5,9,26,.6); backdrop-filter:blur(2px)}
 .team_modal[open]{animation:modal-in .25s ease-out}
@@ -107,9 +142,6 @@ a.arrow-link_component:focus-visible .arrow-link_icon,
 html:has(.team_modal[open]){overflow:hidden}
 .team_modal-bio p:last-child{margin-bottom:0}
 @media (prefers-reduced-motion: reduce){ .team_modal[open]{animation:none} }
-
-/* Audiences hub: Stonehaven's own share, shown as a ring segment (conic gradient + mask) */
-.audiences_hub-ring{background:conic-gradient(from -40deg,var(--color-brand--blue) 0 24%,var(--color-border--ring) 24% 100%); -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px)); mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4.5px))}
 
 /* Menu button: swap the menu icon for the close icon while the menu is open (Webflow: .w--open) */
 .navbar_menu-button.w--open .navbar_menu-icon{display:none}
@@ -156,12 +188,6 @@ html:has(.team_modal[open]){overflow:hidden}
   .orbit-label{fill:var(--color-text--title)}
 }
 
-/* Footer wordmark ----------------------------------------------------------- */
-/* Outlined, as wide as the container and cut in half by the bottom of the page.
-   Public Sans 700 metrics: the ink spans 5.5275em and starts .05em in, so the
-   font size is 18.09% of the container width (container query units). */
-.footer_wordmark{container-type:inline-size; margin-top:56px; pointer-events:none; user-select:none}
-.footer_wordmark-text{display:block; overflow:hidden; height:.62em; margin-left:-.05em; color:transparent; font:700 18.09cqi/1 var(--font--heading); letter-spacing:0; white-space:nowrap; -webkit-text-stroke:1px rgba(15,117,231,.25)}
 
 
 /* ##########################################################################
