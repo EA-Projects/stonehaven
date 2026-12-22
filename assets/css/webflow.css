@@ -432,7 +432,9 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    -------------------------------------------------------------------------- */
 .section_reinsurers{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-green--600) 0%,var(--color-green--700) 100%); color:var(--color-light--white)}
 .reinsurers_cards{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-.reinsurers_card{padding:40px; border:1px solid rgba(193,255,213,.14); border-radius:var(--radius--medium); background-color:rgba(193,255,213,.03)}
+.reinsurers_card{padding:40px; border:1px solid rgba(193,255,213,.14); border-radius:var(--radius--medium); background-color:rgba(193,255,213,.03); background-image:url(../img/patterns/reinsurers-wave.svg); background-position:left bottom; background-size:calc(300% + 32px) auto /* custom property: 3 cards + 2 gaps */; background-repeat:no-repeat}
+.reinsurers_card.is-middle{background-position:center bottom}
+.reinsurers_card.is-last{background-position:right bottom}
 .reinsurers_card-icon{width:56px; height:56px; margin-bottom:24px}
 .reinsurers_card-title{color:var(--color-light--white)}
 .reinsurers_card-divider{height:1px; margin:24px 0; background-color:rgba(193,255,213,.14)}
@@ -447,11 +449,13 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .reinsurers_fact-note{margin-top:4px; color:var(--color-gray--400)}
 @media (max-width:991px){
   .reinsurers_cards{grid-template-columns:1fr}
+  .reinsurers_card,.reinsurers_card.is-middle,.reinsurers_card.is-last{background-image:url(../img/patterns/reinsurers-wave-mobile.svg); background-position:center bottom; background-size:100% auto}
   .reinsurers_divider{margin:40px 0}
   .reinsurers_facts{grid-template-columns:1fr; gap:24px}
 }
 @media (max-width:767px){
   .reinsurers_card{padding:24px 20px}
+  .reinsurers_card,.reinsurers_card.is-middle,.reinsurers_card.is-last{background-size:170% auto}
 }
 
 /* --------------------------------------------------------------------------
