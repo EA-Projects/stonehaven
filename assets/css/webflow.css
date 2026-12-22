@@ -290,15 +290,17 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    Proof strip
    -------------------------------------------------------------------------- */
 .section_proof{background-color:var(--color-dark--night); color:var(--color-on-dark--secondary)}
-/* Four equal columns; every title sits on two lines (short ones use a <br>).
+/* One row of four items at their natural width, spread with space-between so the
+   last one ends at the container edge. Every title breaks into two lines with a <br>,
+   so each item is exactly as wide as its longer line.
    Descriptions are hidden for now but kept in the markup for later use */
-.proof_list{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:24px; margin:0; padding:20px 0; list-style:none}
+.proof_list{display:flex; justify-content:space-between; gap:24px; margin:0; padding:20px 0; list-style:none}
 .proof_item{display:flex; align-items:center; gap:14px}
 .proof_icon{display:grid; flex:none; place-items:center; width:44px; height:44px; border-radius:var(--radius--small); background-color:rgba(127,183,255,.1); color:var(--color-brand--sky)}
-.proof_title{color:var(--color-on-dark--primary); font-size:1rem; font-weight:600; line-height:1.4; max-width:15em; text-wrap:balance /* custom property */}
+.proof_title{color:var(--color-on-dark--primary); font-size:1rem; font-weight:600; line-height:1.4}
 .proof_description{display:none; margin-top:4px; text-wrap:balance /* custom property */}
 @media (max-width:991px){
-  .proof_list{grid-template-columns:1fr 1fr; gap:24px}
+  .proof_list{display:grid; grid-template-columns:1fr 1fr; gap:24px}
 }
 @media (max-width:479px){
   .proof_list{grid-template-columns:1fr}
@@ -307,7 +309,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* --------------------------------------------------------------------------
    Audiences (MGAs / Stonehaven / Reinsurers)
    -------------------------------------------------------------------------- */
-.audiences_component{display:grid; grid-template-columns:1fr 224px 1fr; align-items:stretch}
+.audiences_component{display:grid; grid-template-columns:1fr 264px 1fr; align-items:stretch}
 .audiences_card{display:flex; flex-direction:column; gap:14px; padding:40px 40px 36px; border:1px solid var(--color-border--ring); border-radius:var(--radius--medium); background-color:var(--color-light--white); text-decoration:none; transition:border-color .2s}
 .audiences_card.is-blue{border-color:var(--color-brand--wash-line); background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%)}
 .audiences_card.is-blue:hover{border-color:var(--color-blue--200)}
@@ -320,14 +322,14 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
    the text underneath may run past the cards' bottom edge. */
 .audiences_hub{position:relative; display:grid; grid-template-rows:minmax(0,1fr) auto minmax(0,1fr); justify-items:center; text-align:center}
 .audiences_hub-line-vertical{display:none; position:absolute; top:0; bottom:0; left:50%; z-index:0; width:3px; background-color:var(--color-border--ring); transform:translateX(-1.5px)}
-.audiences_hub-label{position:relative; z-index:1; max-width:190px; padding:0 6px; background-color:var(--color-light--white); color:var(--color-text--tertiary); font-size:.76rem; line-height:1.3; text-wrap:balance /* custom property */}
-.audiences_hub-label.is-top{align-self:end; margin-bottom:16px}
+.audiences_hub-label{position:relative; z-index:1; max-width:252px; padding:0 6px; background-color:var(--color-light--white); color:var(--color-text--tertiary); font-size:.76rem; line-height:1.3; text-wrap:balance /* custom property */}
+.audiences_hub-label.is-top{align-self:end; margin-bottom:36px}
 /* Same ring effect as the Claims icon in brand blue: seven stacked box-shadow spreads, 8px apart, fading out. z-index 2 keeps the rings above the labels' white backgrounds */
 .audiences_hub-node{position:relative; z-index:2; display:grid; place-items:center; width:76px; height:76px; border:1px solid rgba(15,117,231,.18); border-radius:50%; background-color:var(--color-light--white); box-shadow:0 0 0 8px rgba(15,117,231,.07),0 0 0 16px rgba(15,117,231,.055),0 0 0 24px rgba(15,117,231,.045),0 0 0 32px rgba(15,117,231,.035),0 0 0 40px rgba(15,117,231,.025),0 0 0 48px rgba(15,117,231,.015),0 0 0 56px rgba(15,117,231,.008)}
 /* Connector between the two cards; transparent across the node (76px) so it meets the node's edge */
-.audiences_hub-line-horizontal{position:absolute; top:50%; left:-74px; z-index:-1; width:224px; height:1px; background-image:linear-gradient(90deg,var(--color-border--ring) 0%,var(--color-border--ring) 33.0357%,transparent 33.0357%,transparent 66.9643%,var(--color-border--ring) 66.9643%); transform:translateY(-1.5px)}
+.audiences_hub-line-horizontal{position:absolute; top:50%; left:-94px; z-index:-1; width:264px; height:1px; background-image:linear-gradient(90deg,var(--color-border--ring) 0%,var(--color-border--ring) 35.6061%,transparent 35.6061%,transparent 64.3939%,var(--color-border--ring) 64.3939%); transform:translateY(-1.5px)}
 .audiences_hub-logo{display:block; width:auto; height:40px}
-.audiences_hub-below{display:flex; flex-direction:column; align-items:center; align-self:start; gap:6px; padding-top:16px}
+.audiences_hub-below{display:flex; flex-direction:column; align-items:center; align-self:start; gap:6px; padding-top:36px}
 .audiences_hub-name{position:relative; z-index:1; padding:0 8px; background-color:var(--color-light--white); font-family:var(--font--heading); font-size:1rem; font-weight:600; line-height:normal}
 @media (max-width:991px){
   .audiences_component{grid-template-columns:1fr; gap:0}
@@ -337,6 +339,11 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 }
 @media (max-width:767px){
   .audiences_card{padding:28px 24px}
+}
+/* From 1280 up the hub column widens so the side cards give the center more room */
+@media (min-width:1280px){
+  .audiences_component{grid-template-columns:1fr 300px 1fr}
+  .audiences_hub-line-horizontal{left:-112px; width:300px; background-image:linear-gradient(90deg,var(--color-border--ring) 0%,var(--color-border--ring) 37.3333%,transparent 37.3333%,transparent 62.6667%,var(--color-border--ring) 62.6667%)}
 }
 
 /* --------------------------------------------------------------------------
@@ -442,7 +449,8 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 /* Divider between the cards and the facts; the facts sit on the section with no container */
 .reinsurers_divider{height:1px; margin:48px 0; background-color:rgba(193,255,213,.14)}
 .reinsurers_facts{display:grid; grid-template-columns:repeat(3,1fr); gap:16px}
-.reinsurers_fact{display:grid; grid-template-columns:20px minmax(0,1fr); align-items:start; column-gap:14px}
+/* Facts share the cards' 3-column grid; the same 40px inset lines them up with the card content */
+.reinsurers_fact{display:grid; grid-template-columns:20px minmax(0,1fr); align-items:start; column-gap:14px; padding:0 40px}
 .reinsurers_fact-icon{display:flex; padding-top:1px; color:var(--color-green--100)}
 .reinsurers_fact-label{margin-bottom:6px; color:var(--color-green--100); font-family:var(--font--heading); font-size:.85rem; font-weight:600; line-height:normal}
 .reinsurers_fact-value{color:var(--color-light--white); font-family:var(--font--heading); font-size:1.05rem; font-weight:600; line-height:1.6rem}
@@ -455,6 +463,7 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 }
 @media (max-width:767px){
   .reinsurers_card{padding:24px 20px}
+  .reinsurers_fact{padding:0 20px}
   .reinsurers_card,.reinsurers_card.is-middle,.reinsurers_card.is-last{background-size:170% auto}
 }
 
