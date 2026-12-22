@@ -13,16 +13,17 @@ A guide to building this site in Webflow (by hand or with the Webflow MCP) from 
 | `assets/js/custom.js` | Custom behaviour (scroll animations, form validation, team bio modals, `data-topic`) | Site settings › Custom code › Footer code |
 | `assets/js/webflow-preview.js` | Local stand-ins for Navbar, Tabs, scroll and form submission | **Not ported** |
 | `assets/img/*` | Images and logos. File names are lowercase and hyphenated (`team/dennis-sparks.avif`); keep them that way when uploading | Assets panel |
+| `tools/patterns/` | Generator for the dot patterns in `assets/img/patterns/`, sampled from the mark (see its README) | **Not ported**; only its SVGs are uploaded |
 
 ## Conventions (Client-First)
 
 - **Section structure:** `section_[name]` › `padding-global` › `container-large` › `padding-section-large` (or `-medium`) › content.
   - Stonehaven way lives inside About, after `about_note`: `about_way` (grid 4fr / 7fr, 48px gap; one column from Tablet; a 1px `dark--line` top border with margin and padding 80 / 64 / 56 acts as the divider) holds `about_way-intro` (`section-header_eyebrow is-alternate`, `about_way-heading` h3, `about_way-text`) and the `about_quote` card (135° navy→night gradient at partial opacity, `dark--line` border; Figure: `about_quote-icon`, Blockquote `about_quote-body` › `about_quote-text`, Figcaption `about_quote-author` with "Name, Role").
-  - Hero: `section_hero` is `color-dark/navy` with `patterns/hero-bands.svg` (right center, no repeat), a halftone of the mark's three bands sampled from the logo. From Tablet down it swaps to `patterns/hero-bands-mobile.svg` (right bottom), which fades out upward so the dots stay below the copy, around the dashboard. `wave-pattern.avif` is no longer used.
+  - Hero: `section_hero` is `color-dark/navy` with `patterns/hero-bands.svg` (right center, no repeat), a halftone of the mark's three bands sampled from the logo. From Tablet down it swaps to `patterns/hero-bands-mobile.svg` (right bottom), which fades out upward so the dots stay below the copy, around the dashboard.
   - Footer wordmark: `footer_wordmark` holds an Image, `footer_wordmark-image` (`patterns/footer-wordmark.svg`, "Stonehaven" in halftone dots sampled from the rendered Public Sans type), 100.9% wide with a −.9% left margin so the letters line up with the container; the image is the top 62% of the word, so the page bottom cuts it. A second Image with `is-mobile` (`footer-wordmark-mobile.svg`, coarser grid) replaces it from Mobile Landscape down.
   - Audiences: `audiences_component` is a 1fr / hub / 1fr grid. The hub column is 264px on Desktop and 300px from 1280 up, so the side cards give the center more room. `audiences_hub-line-horizontal` matches that width (left −94px / −112px). Its gradient leaves a gap where the node sits (35.6061–64.3939% / 37.3333–62.6667%). If the hub width changes, update the left offset, width and gap together. Hub labels max out at 252px, so each one falls on two lines. They keep 36px from the node so they clear its rings.
   - Reinsurers cards: one continuous dot wave runs through the three `reinsurers_card`s, sitting behind the content. The asset is `patterns/reinsurers-wave.svg`, the mark's middle band rotated 90° (sampled, never redrawn). Its dots are small on the left (readability) and grow gently to the right. Each card uses the same image at `calc(300% + 32px) auto` (three cards plus two 16px gaps; custom property) and shows its own slice: the base is `left bottom`, `is-middle` is `center bottom`, `is-last` is `right bottom`. The gaps hide the image, so the wave reads as passing through the cards. From Tablet down the cards stack, so all three (combos included) swap to `patterns/reinsurers-wave-mobile.svg` at `center bottom`, `100% auto`, the whole wave in each card (`170% auto` from Mobile L down, so it doesn't shrink to a speck). If the grid gap changes, update the `+ 32px`. Below the cards, `reinsurers_facts` uses the same 3-column grid and each `reinsurers_fact` has the cards' inset as horizontal padding (40px; 20px from Mobile L down), so the facts line up with the card content.
-  - Claims: `section_claims` is a black band (`#000`, `padding-section-medium`). `claims_component` is a centered row (column on Mobile): the round `claims_icon` (Code Embed with the shield icon; its rings are box-shadow spreads) and `claims_content` (max 560px) with a `section-header_component is-flush is-left` without eyebrow. `is-left` aligns the header left and tightens its gap to 12px; on the text it swaps `balance` for `pretty`, so lines fill the width. The icon glow (`drop-shadow` filter) is in `custom.css`. Current look: the light variant, `is-light` on `section_claims`, `claims_component` and `claims_icon` (mint `green-50` band with `patterns/claims-shield-outline.svg`, six concentric shield outlines in dots, the whole asset (880×1040, shield centered). Position `calc(100% + 440px) center` puts the shield's center on the section's right edge (half shows); from 1440 up `calc(50% + 720px) center` pins it to a 1440 frame, so wide screens show the full width. Both `calc()` values are custom properties; `claims-shield-outline-mobile.svg` top-right from Tablet down. The earlier `claims-bands*.svg` stay in the folder as an alternative; component left-aligned, stacked from Tablet down; white 64px icon with two green rings). The heading drops `is-green` and the text uses `is-green-dark`. Removing the combo classes (and restoring `is-green` on heading and text) brings back the black version.
+  - Claims: `section_claims` is a black band (`#000`, `padding-section-medium`). `claims_component` is a centered row (column on Mobile): the round `claims_icon` (Code Embed with the shield icon; its rings are box-shadow spreads) and `claims_content` (max 560px) with a `section-header_component is-flush is-left` without eyebrow. `is-left` aligns the header left and tightens its gap to 12px; on the text it swaps `balance` for `pretty`, so lines fill the width. The icon glow (`drop-shadow` filter) is in `custom.css`. Current look: the light variant, `is-light` on `section_claims`, `claims_component` and `claims_icon` (mint `green-50` band with `patterns/claims-shield-outline.svg`, six concentric shield outlines in dots, the whole asset (880×1040, shield centered). Position `calc(100% + 440px) center` puts the shield's center on the section's right edge (half shows); from 1440 up `calc(50% + 720px) center` pins it to a 1440 frame, so wide screens show the full width. Both `calc()` values are custom properties; `claims-shield-outline-mobile.svg` top-right from Tablet down; component left-aligned, stacked from Tablet down; white 64px icon with two green rings). The heading drops `is-green` and the text uses `is-green-dark`. Removing the combo classes (and restoring `is-green` on heading and text) brings back the black version.
   - About and Team share `section_about` (Stonehaven way gradient). Team sits in `about_team` (`id="team"`, top margin 144 / 112 / 96px) after `about_family`, with its own `section-header_component is-alternate`.
 - **Custom classes:** `[component]_[element]`, for example `hero_dashboard-row` or `platform_signal-label`.
 - **Variants:** combo classes prefixed with `is-`, for example `button is-secondary`, `tag is-primary` or `insights_card is-tint`.
@@ -51,7 +52,14 @@ The few loose colors outside the variables are only in embedded SVGs or in `cust
 | `@media (max-width:767px)` | Mobile (L) |
 | `@media (max-width:479px)` | Mobile |
 
-These are Webflow's four default breakpoints (verified on the test site with the MCP). The large breakpoints (1280px, 1440px, 1920px) are not used, to keep the number of breakpoints down. That's why the gap between menu links is fixed at 24px: at 30px the menu doesn't fit at 992px.
+These are Webflow's four default breakpoints (verified on the test site with the MCP). Two of the large breakpoints are used, each for a single rule:
+
+| CSS | Webflow | Used for |
+|---|---|---|
+| `@media (min-width:1280px)` | 1280px | Audiences: wider hub column (300px) and its horizontal line |
+| `@media (min-width:1440px)` | 1440px | Claims: shield background pinned to a 1440 frame |
+
+1920px is not used. Keep the large breakpoints to these two rules, so the number of breakpoints stays low. That's why the gap between menu links is fixed at 24px: at 30px the menu doesn't fit at 992px.
 
 ## Tag styles
 
@@ -61,12 +69,12 @@ In `webflow.css`, sections "Tags" and "Typography scale": `body`, `a`, `h1`–`h
 
 **Rule:** component classes never change the size of a heading or a paragraph. They only set color, margins, max width or, in a few cases, the font family or weight (for example the quote).
 
-**Headings:** each heading takes the size of its tag. To make it look like another level without changing the semantics, add the matching `heading-style-hX` class, for example `<h3 class="programs_pillar-title heading-style-h5">`.
+**Headings:** each heading takes the size of its tag. To make it look like another level without changing the semantics, add the matching `heading-style-hX` class (h3 to h6 exist; h1 and h2 are only used as tags, so they have no class), for example `<h3 class="programs_pillar-title heading-style-h5">`.
 
 | Level | Size | Weight | Line height | Font |
 |---|---|---|---|---|
-| h1 / `heading-style-h1` | clamp(2.5rem, 4vw, 3.375rem) | 600 | 1.12 | Public Sans |
-| h2 / `heading-style-h2` | clamp(2.125rem, 3.25vw, 2.75rem) | 600 | 1.08 | Public Sans |
+| h1 | clamp(2.5rem, 4vw, 3.375rem) | 600 | 1.12 | Public Sans |
+| h2 | clamp(2.125rem, 3.25vw, 2.75rem) | 600 | 1.08 | Public Sans |
 | h3 / `heading-style-h3` | clamp(1.75rem, 2.6vw, 2.2rem) | 600 | 1.2 | Public Sans |
 | h4 / `heading-style-h4` | clamp(1.5rem, 2.05vw, 1.75rem) | 600 | 1.3 | Public Sans |
 | h5 / `heading-style-h5` | clamp(1.25rem, 1.6vw, 1.375rem) | 600 | 1.3 | Public Sans |
@@ -76,11 +84,10 @@ h1 to h5 use `tracking/heading` and h6 uses `tracking/body`.
 
 On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly a 1.25 step between levels; h1 to h5 shrink gradually on narrower screens down to 40 / 34 / 28 / 24 / 20px. h6 sits outside the ratio on purpose: it's a small Inter label that matches the section eyebrow.
 
-**Paragraphs:** body text is 1rem with a 1.6 line height, inherited across the site. On top of that there are three utility sizes:
+**Paragraphs:** body text is 1rem with a 1.6 line height, inherited across the site. On top of that there are two utility sizes:
 
 | Class | Size | Line height |
 |---|---|---|
-| `text-size-large` | 1.125rem | 1.5 |
 | `text-size-small` | .9rem | 1.6 (inherited) |
 | `text-size-tiny` | .8125rem | 1.5 |
 
@@ -95,7 +102,7 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 | Size | `stroke-width` | Where |
 |---|---|---|
 | 32px | 1.5 | Claims icon (`claims_icon`) |
-| 22–24px | 1.75 | Content icons (`icon-tile`, `proof_icon`, `way_quote-icon`) |
+| 22–24px | 1.75 | Content icons (`icon-tile`, `proof_icon`, `about_quote-icon`) |
 | 18px | 2 | Hero dashboard |
 | 16px | 2.25 | `arrow-link` arrow |
 | 14px | 2.5 | Platform signals |
@@ -120,7 +127,7 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
 ## Recommended components
 
 - **Navbar** and **Footer.**
-- **CTA banner** (`cta-banner_component`). Used three times, with props for title, text, button text, button link, `id` and `data-topic`. Versions: the base, `color-dark/night` with `button is-purple` (Programs, Platform and Careers inside About) and a background image: `patterns/cta-dots.svg` (right center, no repeat) on Desktop, swapped for `patterns/cta-dots-mobile.svg` (right bottom) from Tablet down. The dots are a halftone sampled from the mark's own three bands (never redrawn curves) behind the button and fade out before the copy; and `is-light`, solid blue-100 with dark text (no background image; its heading and text take the same `is-light` combo; currently unused). Careers also takes `is-team-row`, which narrows it to the width of the last row of cards (three of four) on Desktop; full width from Tablet down.
+- **CTA banner** (`cta-banner_component`). Used three times, with props for title, text, button text, button link, `id` and `data-topic`. Style: `color-dark/night` with `button is-purple` (Programs, Platform and Careers inside About) and a background image: `patterns/cta-dots.svg` (right center, no repeat) on Desktop, swapped for `patterns/cta-dots-mobile.svg` (right bottom) from Tablet down. The dots are a halftone sampled from the mark's own three bands (never redrawn curves) behind the button and fade out before the copy. Careers also takes `is-team-row`, which narrows it to the width of the last row of cards (three of four) on Desktop; full width from Tablet down.
 - **Section header** (`section-header_component`). Props: eyebrow, title and text. The `is-alternate` variant is for dark blue sections and `is-green` for the green theme (Reinsurers: green eyebrow, pure white heading, no blue tint). `is-compact` / `is-flush` control the bottom margin. In the green theme, card titles, fact values and `button is-green` (white fill, dark green text) also use pure white instead of `color-on-dark/primary`.
 
 ## Interactions to build
@@ -140,7 +147,7 @@ On desktop (from about 1360px) the sizes are 54 / 44 / 35.2 / 28 / 22px, roughly
   - Focus outline and smooth scrolling.
   - Menu button: swaps the menu icon for the close icon while the menu is open (`.w--open`).
   - Arrow link hover: underline and icon nudge, also when hovering the card.
-  - Ring pulse on `audiences_hub-node` and `claims_icon` (keyframes that animate the box-shadow rings; off with reduced motion); `claims_icon is-light` has its own two-ring pulse and no glow).
+  - Ring pulse on `audiences_hub-node` and `claims_icon` (keyframes that animate the box-shadow rings; off with reduced motion); `claims_icon is-light` has its own two-ring pulse and no glow.
   - Audiences cards gradient border (`is-blue` from the top-left, `is-green` from the top-right): a transparent border plus two background layers clipped to padding box and border box.
   - Top light ("lamp") on Programs (blue) and Reinsurers (green): `::before` wash and `::after` lit bar; each section's `padding-global` sits above them (`z-index:1`).
   - Success message fade-in.
@@ -181,6 +188,8 @@ In `webflow.css` they're marked with `/* custom property */`. Add them with "+ A
 - `appearance: none` (select)
 - `resize: vertical` (textarea)
 - `mask-image` and the `-webkit-` prefixes for `backdrop-filter` and `mask-image` (team card blur)
+- `background-position` with `calc()` (Claims shield: `calc(100% + 440px) center`, and `calc(50% + 720px) center` from 1440 up)
+- `background-size` with `calc()` (Reinsurers cards wave: `calc(300% + 32px) auto`)
 
 ## MCP connection checks
 
@@ -218,5 +227,6 @@ Test run on Nov 15, 2026 on the "Website Test" site, building the Reinsurers sec
 - Remove the `concept-banner`.
 - Remove the `noindex, nofollow` robots meta tag from the head code.
 - Use an absolute URL for `og:image`.
-- Replace the bracketed placeholders (`[State]`, `[Name]`, `[MGA name]`, etc.).
+- Replace the bracketed placeholders in the Reinsurers facts note: the AM Best rating `[date]` and `[Domicile and licensing disclosures pending Legal and Compliance review.]`.
+- Give real URLs to the links that still point to `#`: "View all insights" (Industry insights), the footer links Claims, Complaints and Policyholder notices, and the legal links Privacy Notice, Terms of Use, Accessibility and Fraud warning.
 - Later: move Press, Insights and Team to the CMS without changing the current classes. Press fields: title, date, link (Ledgebrook press release or the outside article), cover image (the press cover from ledgebrook.com/press, files in `assets/img/press/`); show the latest three. Team fields: name, slug, role, photo, bio (Rich Text), LinkedIn URL; show the modal and the "Read bio" button only when the bio is set.

@@ -3,3 +3,7 @@
 
 # Local backup of the original single-file draft
 _original/
+
+# Python
+__pycache__/
+.venv/

@@ -35,14 +35,12 @@
   --color-dark--navy-hover:#06266E;
   --color-dark--royal:#0C4DB8;
   --color-dark--dusk:#15263A;
-  --color-dark--hero:#151E3F;
   --color-dark--line:rgba(160,180,255,.16);
 
   /* Colors · text on dark surfaces */
   --color-on-dark--primary:#EEF1FC;
   --color-on-dark--secondary:#AEB8DC;
   --color-on-dark--tertiary:#7F8AB8;
-  --color-on-dark--quote:#8C96C2;
 
   /* Colors · light surfaces and text */
   --color-light--white:#FFFFFF;
@@ -94,15 +92,14 @@ p{max-width:62ch; margin:0 0 1em}
    Webflow: each line below is both the tag style ("All H1 Headings"…) and
    the Client-First utility class with the same values.
    -------------------------------------------------------------------------- */
-h1,.heading-style-h1{font-family:var(--font--heading); font-size:clamp(2.5rem,4vw,3.375rem); font-weight:600; line-height:1.12; letter-spacing:var(--tracking--heading)}
-h2,.heading-style-h2{font-family:var(--font--heading); font-size:clamp(2.125rem,3.25vw,2.75rem); font-weight:600; line-height:1.08; letter-spacing:var(--tracking--heading)}
+h1{font-family:var(--font--heading); font-size:clamp(2.5rem,4vw,3.375rem); font-weight:600; line-height:1.12; letter-spacing:var(--tracking--heading)}
+h2{font-family:var(--font--heading); font-size:clamp(2.125rem,3.25vw,2.75rem); font-weight:600; line-height:1.08; letter-spacing:var(--tracking--heading)}
 h3,.heading-style-h3{font-family:var(--font--heading); font-size:clamp(1.75rem,2.6vw,2.2rem); font-weight:600; line-height:1.2; letter-spacing:var(--tracking--heading)}
 h4,.heading-style-h4{font-family:var(--font--heading); font-size:clamp(1.5rem,2.05vw,1.75rem); font-weight:600; line-height:1.3; letter-spacing:var(--tracking--heading)}
 h5,.heading-style-h5{font-family:var(--font--heading); font-size:clamp(1.25rem,1.6vw,1.375rem); font-weight:600; line-height:1.3; letter-spacing:var(--tracking--heading)}
 h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight:600; line-height:1.2; letter-spacing:var(--tracking--body)}
 
-/* Paragraph sizes: body text is 1rem (inherited); three utility sizes on top */
-.text-size-large{font-size:1.125rem; line-height:1.5}
+/* Paragraph sizes: body text is 1rem (inherited); two utility sizes on top */
 .text-size-small{font-size:.9rem}
 .text-size-tiny{font-size:.8125rem; line-height:1.5}
 
@@ -113,11 +110,9 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .container-large{width:100%; max-width:1124px; margin-left:auto; margin-right:auto}
 .padding-section-large{padding-top:100px; padding-bottom:100px}
 .padding-section-medium{padding-top:72px; padding-bottom:72px}
-.padding-section-small{padding-top:56px; padding-bottom:56px}
 @media (max-width:991px){
   .padding-section-large{padding-top:72px; padding-bottom:72px}
   .padding-section-medium{padding-top:56px; padding-bottom:56px}
-  .padding-section-small{padding-top:40px; padding-bottom:40px}
 }
 
 /* Review draft banner (remove before launch) */
@@ -192,16 +187,11 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .cta-banner_component{display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:24px 48px; margin-top:16px; padding:32px 40px; border-radius:var(--radius--medium); background-color:var(--color-dark--night); background-image:url(../img/patterns/cta-dots.svg); background-position:right center; background-repeat:no-repeat; color:var(--color-on-dark--primary)}
 .cta-banner_heading{margin:0 0 6px; color:var(--color-on-dark--primary)}
 .cta-banner_text{max-width:72ch; margin:0; color:var(--color-gray--200)}
-/* Variant: solid light blue (Team) */
-.cta-banner_component.is-light{background-color:var(--color-blue--100); background-image:none; color:var(--color-text--primary)}
-.cta-banner_heading.is-light{color:var(--color-text--title)}
-.cta-banner_text.is-light{color:var(--color-text--secondary)}
 /* Same width as the last row of the team grid (three of four cards: 75% minus the 4px a gap leaves over).
    No wrapping, so the button stays on the right and the text takes the space left */
 .cta-banner_component.is-team-row{flex-wrap:nowrap; max-width:calc(75% - 4px); margin-left:auto; margin-right:auto}
 @media (max-width:991px){
   .cta-banner_component{background-image:url(../img/patterns/cta-dots-mobile.svg); background-position:right bottom}
-  .cta-banner_component.is-light{background-image:none}
   .cta-banner_component.is-team-row{max-width:none}
 }
 @media (max-width:767px){
@@ -347,35 +337,6 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 }
 
 /* --------------------------------------------------------------------------
-   The Stonehaven way (portrait + quote)
-   -------------------------------------------------------------------------- */
-.section_way{position:relative; overflow:hidden; background-image:linear-gradient(180deg,var(--color-dark--night) 0%,var(--color-dark--navy) 100%); color:var(--color-on-dark--primary)}
-/* No card: the portrait (4:5) on the left with the author over the photo (like the team cards),
-   and on the right the section header at the top and the quote at the bottom, both lined up
-   with the edges of the photo */
-.way_component{display:grid; grid-template-columns:320px minmax(0,1fr); gap:56px}
-/* z-index:0 makes the media a stacking context, so the photo and overlay (z-index:-1) sit behind the author */
-.way_media{position:relative; z-index:0; display:flex; flex-direction:column; justify-content:flex-end; overflow:hidden; aspect-ratio:4/5; border-radius:var(--radius--small); background-color:var(--color-dark--navy)}
-.way_image{position:absolute; inset:0; z-index:-1; width:100%; height:100%; object-fit:cover; object-position:50% 20%}
-.way_media-overlay{position:absolute; inset:0; z-index:-1; background-image:linear-gradient(180deg,rgba(2,27,88,0) 40%,rgba(5,9,26,.55) 65%,rgb(5,9,26) 100%)}
-.way_author{padding:24px 28px}
-.way_author-name{color:var(--color-light--white)}
-.way_author-role{margin-top:4px; color:var(--color-brand--sky); font-size:.9rem; font-weight:600; line-height:1.4}
-.way_content{display:flex; flex-direction:column; justify-content:space-between; gap:40px}
-.way_quote{margin:0; padding:28px 32px; border:1px solid var(--color-dark--line); border-radius:var(--radius--medium); background-color:rgba(5,9,26,.45)}
-.way_quote-icon{display:flex; margin-bottom:16px; color:var(--color-brand--sky)}
-.way_quote-text{margin:0; color:var(--color-on-dark--primary); font-size:1.25rem; line-height:1.6; text-wrap:pretty /* custom property */}
-@media (max-width:991px){
-  .way_component{grid-template-columns:280px minmax(0,1fr); gap:40px}
-  .way_content{gap:32px}
-}
-@media (max-width:767px){
-  .way_component{grid-template-columns:1fr; gap:32px}
-  .way_quote{padding:24px}
-  .way_quote-text{font-size:1.125rem}
-}
-
-/* --------------------------------------------------------------------------
    Programs (MGAs)
    -------------------------------------------------------------------------- */
 .section_programs{position:relative; overflow:hidden; border-top:1px solid var(--color-brand--wash-line); background-image:linear-gradient(180deg,var(--color-brand--wash-top) 0%,var(--color-brand--wash-bottom) 100%)}
@@ -394,44 +355,23 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 .programs_orbit{position:relative; justify-self:center; width:100%; max-width:440px}
 .programs_orbit-center{position:absolute; top:28%; bottom:28%; left:14%; right:14%; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:8px; text-align:center}
 .programs_orbit-logo{display:flex; margin-bottom:6px; height:65px}
-/* "Ledgebrook" sits on its own line inside the ring; inline on mobile */
-.programs_orbit-title-line{display:block}
 .programs_orbit-title{color:var(--color-text--title); font-family:var(--font--heading); font-size:1.125rem; font-weight:600; line-height:1.25; letter-spacing:var(--tracking--heading); white-space:nowrap}
 /* Text version of the steps: visually hidden (screen readers), a numbered list on mobile */
 .programs_orbit-steps{position:absolute; overflow:hidden; width:1px; height:1px; margin:0; padding:0; clip:rect(0 0 0 0) /* custom property */; white-space:nowrap}
 .programs_orbit-step{display:flex; align-items:center; gap:10px}
 .programs_orbit-step-number{display:grid; place-items:center; width:32px; height:32px; border-radius:var(--radius--small); background-color:var(--color-brand--tint); color:var(--color-brand--blue); font-family:var(--font--body); font-size:.78rem; font-weight:600; line-height:normal}
 
-/* Underwriting appetite + uses of paper */
-.programs_spec{margin-top:16px; padding:40px; border:1px solid var(--color-border--primary); border-radius:var(--radius--medium); background-color:var(--color-light--white)}
-.programs_appetite-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; margin-top:20px}
-.programs_appetite-label{margin-bottom:6px; color:var(--color-green--400)}
-.programs_appetite-value{margin:0; color:var(--color-text--title)}
-.programs_uses-title{margin:36px 0 0; padding-top:28px; border-top:1px solid var(--color-border--primary); color:var(--color-green--400)}
-.programs_uses-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px 40px; margin-top:20px}
-.programs_use{display:flex; flex-direction:column; align-items:flex-start}
-.programs_use-icon{margin-bottom:20px; background-color:var(--color-green--75); color:var(--color-green--400)}
-.programs_use-title{margin:0 0 6px}
-.programs_use-text{margin:0; color:var(--color-text--secondary)}
 @media (max-width:991px){
   .programs_benefits{grid-template-columns:1fr; gap:24px; padding:32px 24px}
   .programs_pillar-list{padding:0}
-  .programs_spec{padding:28px}
-  .programs_appetite-grid{grid-template-columns:repeat(3,1fr)}
 }
 /* Mobile: the ring becomes a numbered list */
 @media (max-width:767px){
   .programs_orbit-center{position:static; align-items:flex-start; margin-bottom:12px; text-align:left}
   .programs_orbit-steps{position:static; display:grid; gap:10px; overflow:visible; width:auto; height:auto; clip:auto /* custom property */; white-space:normal}
-  .programs_appetite-grid{grid-template-columns:1fr}
   .programs_benefits{padding:24px 20px}
   .programs_pillar{column-gap:16px}
-  .programs_spec{padding:24px 20px}
   .programs_orbit-logo{display:none}
-  .programs_orbit-title-line{display:inline}
-  .programs_uses-grid{grid-template-columns:1fr; gap:28px}
-  .programs_use{display:grid; grid-template-columns:44px minmax(0,1fr); column-gap:16px}
-  .programs_use-icon{grid-row:span 2; margin-bottom:0}
 }
 
 /* --------------------------------------------------------------------------
@@ -497,8 +437,6 @@ h6,.heading-style-h6{font-family:var(--font--body); font-size:.9rem; font-weight
 @media (min-width:1440px){
   .section_claims.is-light{background-position:calc(50% + 720px) center /* custom property */}
 }
-.claims_link{color:var(--color-green--400); font-weight:600; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; transition:color .2s}
-.claims_link:hover{color:var(--color-green--600)}
 
 /* --------------------------------------------------------------------------
    Platform (partner portal preview)
